@@ -227,7 +227,7 @@ export interface Product {
       }[]
     | null;
   /**
-   * 3D model cover colour as a decimal RGB integer (e.g. orange LPG hose = 14250014). Empty = black.
+   * 3D model cover colour as a decimal RGB integer (e.g. an orange cover = 14250014). Empty = black.
    */
   coverColor?: number | null;
   construction?: {
@@ -293,7 +293,7 @@ export interface ProductCategory {
    */
   name: string;
   /**
-   * URL key, e.g. lpg → /products?category=lpg. Do not change once in use.
+   * URL key, e.g. hydraulic → /products?category=hydraulic. Do not change once in use.
    */
   slug: string;
   order?: number | null;
@@ -918,6 +918,25 @@ export interface CompanyInfo {
     | {
         title: string;
         detail?: string | null;
+        /**
+         * Shown on the Company page. Leave empty to pick one from the title.
+         */
+        icon?:
+          | (
+              | 'layers'
+              | 'train'
+              | 'flask'
+              | 'factory'
+              | 'truck'
+              | 'shield'
+              | 'gauge'
+              | 'wrench'
+              | 'award'
+              | 'globe'
+              | 'clock'
+              | 'handshake'
+            )
+          | null;
         id?: string | null;
       }[]
     | null;
@@ -1014,7 +1033,7 @@ export interface Navigation {
     | {
         label: string;
         /**
-         * e.g. /company or /products?category=lpg
+         * e.g. /company or /products?category=hydraulic
          */
         href: string;
         id?: string | null;
@@ -1056,7 +1075,7 @@ export interface Navigation {
     | {
         label: string;
         /**
-         * e.g. /company or /products?category=lpg
+         * e.g. /company or /products?category=hydraulic
          */
         href: string;
         id?: string | null;
@@ -1066,7 +1085,7 @@ export interface Navigation {
     | {
         label: string;
         /**
-         * e.g. /company or /products?category=lpg
+         * e.g. /company or /products?category=hydraulic
          */
         href: string;
         id?: string | null;
@@ -1296,6 +1315,36 @@ export interface PageCompany {
   hero?: {
     title?: string | null;
     lede?: string | null;
+    /**
+     * Choose what sits behind the page heading. The matching photo field appears below.
+     */
+    mode?: ('image' | 'collage') | null;
+    /**
+     * A wide photo with an empty dark area on the left for the heading.
+     */
+    image?: {
+      file?: (number | null) | Media;
+      /**
+       * e.g. /assets/photos/vestibule.jpg
+       */
+      src?: string | null;
+      alt?: string | null;
+      caption?: string | null;
+    };
+    /**
+     * Up to 6 photos, blended side by side behind the heading.
+     */
+    collage?:
+      | {
+          file?: (number | null) | Media;
+          /**
+           * e.g. /assets/company/lab-bench-1.jpg
+           */
+          src?: string | null;
+          alt?: string | null;
+          id?: string | null;
+        }[]
+      | null;
   };
   facts?: {
     incorporatedLabel?: string | null;
@@ -1335,6 +1384,26 @@ export interface PageCompany {
       caption?: string | null;
     };
   };
+  gallery?: {
+    heading?: string | null;
+    text?: string | null;
+    /**
+     * Each photo goes under one category; visitors can filter by category. A category with no photos is not shown.
+     */
+    items?:
+      | {
+          category: 'factory' | 'production' | 'machines' | 'departments' | 'lab' | 'store' | 'people';
+          file?: (number | null) | Media;
+          /**
+           * e.g. /assets/company/lab-bench-1.jpg
+           */
+          src?: string | null;
+          alt?: string | null;
+          caption?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
   certificationsHeading?: string | null;
   partnership?: {
     heading?: string | null;
@@ -1359,9 +1428,21 @@ export interface PageIndustry {
   hero?: {
     title?: string | null;
     lede?: string | null;
+    /**
+     * A wide photo with an empty dark area on the left for the heading.
+     */
+    image?: {
+      file?: (number | null) | Media;
+      /**
+       * e.g. /assets/photos/vestibule.jpg
+       */
+      src?: string | null;
+      alt?: string | null;
+      caption?: string | null;
+    };
   };
   /**
-   * Each sector lists up to 8 products of its category. Leave the photo empty for the line drawing.
+   * Each sector lists up to 8 products of its category. Add a photo for each sector.
    */
   sectors?:
     | {
@@ -1570,6 +1651,7 @@ export interface CompanyInfoSelect<T extends boolean = true> {
     | {
         title?: T;
         detail?: T;
+        icon?: T;
         id?: T;
       };
   updatedAt?: T;
@@ -1906,6 +1988,23 @@ export interface PageCompanySelect<T extends boolean = true> {
     | {
         title?: T;
         lede?: T;
+        mode?: T;
+        image?:
+          | T
+          | {
+              file?: T;
+              src?: T;
+              alt?: T;
+              caption?: T;
+            };
+        collage?:
+          | T
+          | {
+              file?: T;
+              src?: T;
+              alt?: T;
+              id?: T;
+            };
       };
   facts?:
     | T
@@ -1946,6 +2045,22 @@ export interface PageCompanySelect<T extends boolean = true> {
               caption?: T;
             };
       };
+  gallery?:
+    | T
+    | {
+        heading?: T;
+        text?: T;
+        items?:
+          | T
+          | {
+              category?: T;
+              file?: T;
+              src?: T;
+              alt?: T;
+              caption?: T;
+              id?: T;
+            };
+      };
   certificationsHeading?: T;
   partnership?:
     | T
@@ -1969,6 +2084,14 @@ export interface PageIndustriesSelect<T extends boolean = true> {
     | {
         title?: T;
         lede?: T;
+        image?:
+          | T
+          | {
+              file?: T;
+              src?: T;
+              alt?: T;
+              caption?: T;
+            };
       };
   sectors?:
     | T

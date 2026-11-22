@@ -18,7 +18,7 @@
       "image": "/assets/products/em-pad-1.jpg",
       "isHero": false,
       "show3d": true,
-      "showGallery": true,
+      "showGallery": false,
       "gallery": [
         {
           "url": "/assets/products/em-pad-1.jpg",
@@ -43,17 +43,24 @@
     },
     {
       "id": "air-brake-hose-coupling",
-      "name": "Air Brake Hose Coupling (BP & FP)",
+      "name": "Air Brake Hose Assembly (Feed Pipe & Brake Pipe)",
       "kind": "component",
       "category": "railway",
       "categoryLabel": "Railway Components",
-      "standard": "Specification & drawings on request",
-      "tagline": "Brake pipe and feed pipe hose couplings for railway brake systems",
-      "description": "Connection for brake system and air brake hose coupling for brake pipe (BP) and feed pipe (FP), used in railway applications. Manufactured at the Moradabad works, which has in-house compound mixing, automated rubber injection moulding and shear-fatigue testing.",
-      "features": [],
+      "standard": "Conforming to AAR M-601",
+      "tagline": "Reinforced rubber air brake hose assemblies for brake pipe (BP) and feed pipe (FP)",
+      "description": "Air Brake Hose Assembly is a critical pneumatic connection used between railway vehicles for the transmission of compressed air in the braking system. The hose assembly comprises a reinforced rubber hose with end fittings and is designed to withstand severe pressure, vibration, weathering, and mechanical stresses encountered in railway service.",
+      "features": [
+        "Brake Pipe (BP) Hose — transmits brake control pressure throughout the train",
+        "Feed Pipe (FP) Hose — supplies compressed air for charging auxiliary reservoirs and brake systems"
+      ],
       "applications": [
-        "Indian Railways",
-        "Railway OEMs"
+        "Passenger Coaches",
+        "Freight Wagons",
+        "EMUs",
+        "MEMUs",
+        "DEMUs",
+        "Locomotives"
       ],
       "recommendedFluids": [],
       "isHero": false,
@@ -2221,14 +2228,7 @@
       "name": "Industrial Hoses",
       "tabLabel": "Industrial hoses",
       "shortLabel": "Industrial",
-      "enquiryLabel": "Industrial Hoses (Steam, Rock Drill, LPG)"
-    },
-    {
-      "slug": "lpg",
-      "name": "LPG Hoses",
-      "tabLabel": "LPG hoses",
-      "shortLabel": "LPG",
-      "enquiryLabel": ""
+      "enquiryLabel": "Industrial Hoses (Steam, Rock Drill)"
     },
     {
       "slug": "automotive",
@@ -2266,7 +2266,7 @@
         "url": "https://vaishnorubber.com/"
       }
     ],
-    "profile": "The company makes wire and textile braided hoses and hose assemblies (LPG, industrial and hydraulic hoses) conforming to DIN, EN, SAE, IS and BS specifications, alongside railway rubber and rubber-metal components. Long-length hoses are produced on flexible nylon mandrels for capacity and consistent quality.",
+    "profile": "The company makes wire and textile braided hoses and hose assemblies (industrial and hydraulic hoses) conforming to DIN, EN, SAE, IS and BS specifications, alongside railway rubber and rubber-metal components. Long-length hoses are produced on flexible nylon mandrels for capacity and consistent quality.",
     "founders": [
       "Mr. Satvir Singh",
       "Dr. (Mrs.) Roopam Singh"
@@ -2395,23 +2395,28 @@
     "strengths": [
       {
         "title": "Specialised rubber products",
-        "detail": "High-quality rubber products for demanding service."
+        "detail": "High-quality rubber products for demanding service.",
+        "icon": "layers"
       },
       {
         "title": "Indian Railways expertise",
-        "detail": "RDSO and Indian Railways product expertise."
+        "detail": "RDSO and Indian Railways product expertise.",
+        "icon": "train"
       },
       {
         "title": "Advanced testing & quality control",
-        "detail": "In-house laboratory with rheometer, ozone, cold-chamber and fatigue testing."
+        "detail": "In-house laboratory with rheometer, ozone, cold-chamber and fatigue testing.",
+        "icon": "flask"
       },
       {
         "title": "Integrated production & assembly",
-        "detail": "Compounding, moulding, hose production and assembly in one works."
+        "detail": "Compounding, moulding, hose production and assembly in one works.",
+        "icon": "factory"
       },
       {
         "title": "Consistent supply",
-        "detail": "Consistent production and on-time delivery."
+        "detail": "Consistent production and on-time delivery.",
+        "icon": "truck"
       }
     ]
   },
@@ -2494,10 +2499,9 @@
         "maxItems": 6
       },
       {
-        "title": "Industrial & LPG hoses",
+        "title": "Industrial hoses",
         "categories": [
-          "industrial",
-          "lpg"
+          "industrial"
         ],
         "maxItems": 6
       },
@@ -2532,10 +2536,6 @@
       {
         "label": "Industrial hoses",
         "href": "/products?category=industrial"
-      },
-      {
-        "label": "LPG hoses",
-        "href": "/products?category=lpg"
       },
       {
         "label": "Automotive hoses",
@@ -2590,13 +2590,13 @@
       "hero": {
         "eyebrow": "VEXTRA® · Vaishno Rubber Industries",
         "heading": "Rubber components and hoses for *Indian Railways* and industry.",
-        "text": "Made at our works in Moradabad: railway rubber-metal parts, and hydraulic, industrial, LPG and automotive hoses.",
+        "text": "Made at our works in Moradabad: railway rubber-metal parts, and hydraulic, industrial and automotive hoses.",
         "primaryLabel": "Product range",
         "railwayPrimaryLabel": "Railway range",
         "secondaryLabel": "Contact us",
         "tabs": {
           "hydraulic": "Hydraulic hoses",
-          "industrial": "Industrial & LPG hoses",
+          "industrial": "Industrial hoses",
           "automotive": "Automotive hoses",
           "railway": "Railway components"
         },
@@ -2668,15 +2668,14 @@
             }
           },
           {
-            "title": "Industrial & LPG hoses",
-            "blurb": "Steam hoses to IS 10655, rock drill hoses to IS 446, and LPG hoses to BS EN 1762 and IS 9573.",
+            "title": "Industrial hoses",
+            "blurb": "Steam hoses to IS 10655 and rock drill hoses to IS 446.",
             "categories": [
-              "industrial",
-              "lpg"
+              "industrial"
             ],
             "photo": {
               "src": "/assets/industrial-hoses.jpg",
-              "alt": "Industrial & LPG hoses — VEXTRA",
+              "alt": "Industrial hoses — VEXTRA",
               "caption": ""
             }
           },
@@ -2756,7 +2755,39 @@
     "company": {
       "hero": {
         "title": "Vaishno Rubber Industries Pvt. Ltd.",
-        "lede": "Maker of VEXTRA hoses and railway rubber components, at a works in Moradabad, Uttar Pradesh."
+        "lede": "Maker of VEXTRA hoses and railway rubber components, at a works in Moradabad, Uttar Pradesh.",
+        "mode": "image",
+        "image": {
+          "src": "/assets/company/hero-banner.webp",
+          "alt": "VEXTRA hoses with crimped fittings and a bonded rubber-metal pad on a dark steel surface",
+          "caption": ""
+        },
+        "collage": [
+          {
+            "src": "/assets/company/lab-bench-2.jpg",
+            "alt": "Laboratory technician recording a test at the R&D bench"
+          },
+          {
+            "src": "/assets/company/floor-yellow-line.jpg",
+            "alt": "Rubber vestibule frame laid out on the works floor"
+          },
+          {
+            "src": "/assets/company/hose-pallet.jpg",
+            "alt": "Finished hose assemblies on a pallet at the works"
+          },
+          {
+            "src": "/assets/company/em-pads-row.jpg",
+            "alt": "Bonded rubber-metal elastomeric pads"
+          },
+          {
+            "src": "/assets/company/hose-detail.jpg",
+            "alt": "Braided hose with crimped steel fitting"
+          },
+          {
+            "src": "/assets/company/floor-aerial-2.jpg",
+            "alt": "Moulded rubber component on the shop floor, with stacked parts behind"
+          }
+        ]
       },
       "facts": {
         "incorporatedLabel": "Incorporated",
@@ -2770,9 +2801,9 @@
         "paragraph1": "Vaishno Rubber Industries Pvt. Ltd. was incorporated on {incorporated} by {founders}. {profile}",
         "paragraph2": "The production unit in Moradabad (U.P.) is spread over {landArea}. The company also runs a laboratory (R&D) that tests the quality of each batch of rubber it makes.",
         "photo": {
-          "src": "/assets/photos/hose-range.jpg",
-          "alt": "VEXTRA hose assemblies laid out on a pallet at the works",
-          "caption": "VEXTRA hose assemblies, photographed at the works."
+          "src": "http://localhost:3000/api/media/file/vestibule%20(1).jpg",
+          "alt": "The works floor at Moradabad, with moulded parts stacked in the background",
+          "caption": "On the works floor at Moradabad."
         }
       },
       "strengthsHeading": "Why buyers choose VEXTRA",
@@ -2780,10 +2811,112 @@
         "heading": "Manufacturing and testing",
         "text": "Equipment and facilities as listed by the company.",
         "photo": {
-          "src": "/assets/photos/vestibule-label.jpg",
-          "alt": "Moulded VEXTRA label with month, year and batch number on a rubber vestibule",
-          "caption": "Each moulding carries the maker’s mark, month and year, and a batch number."
+          "src": "/assets/company/lab-bench-1.jpg",
+          "alt": "Laboratory bench with a hydraulic press, balance and microscope",
+          "caption": "The in-house laboratory (R&D), where each batch of rubber is tested."
         }
+      },
+      "gallery": {
+        "heading": "Inside the works",
+        "text": "The floor, the laboratory and the store at Moradabad. Pick a category to filter.",
+        "items": [
+          {
+            "category": "factory",
+            "src": "http://localhost:3000/api/media/file/factory-hall-technical-dept.webp",
+            "alt": "Factory hall at Moradabad with the technical department laboratory block and the general process flow chart",
+            "caption": "The works floor and the technical department block."
+          },
+          {
+            "category": "factory",
+            "src": "http://localhost:3000/api/media/file/factory-lab-qa-block.webp",
+            "alt": "Technical department laboratory and quality assurance block seen from the shop floor",
+            "caption": "Laboratory and QA block on the shop floor."
+          },
+          {
+            "category": "lab",
+            "src": "/assets/company/lab-bench-1.jpg",
+            "alt": "Technician at the laboratory bench with a hydraulic press and microscope",
+            "caption": "R&D laboratory bench."
+          },
+          {
+            "category": "lab",
+            "src": "/assets/company/lab-bench-3.jpg",
+            "alt": "Technician noting readings beside a balance and press",
+            "caption": "Recording test readings."
+          },
+          {
+            "category": "store",
+            "src": "/assets/company/hose-pallet-wide.jpg",
+            "alt": "Finished hose assemblies laid out on pallets ready for dispatch",
+            "caption": "Finished hoses staged for dispatch."
+          },
+          {
+            "category": "store",
+            "src": "/assets/company/hose-pallet-fanned.jpg",
+            "alt": "Finished hose assemblies fanned out on a pallet",
+            "caption": ""
+          },
+          {
+            "category": "departments",
+            "src": "http://localhost:3000/api/media/file/dept-testing-laboratory.webp",
+            "alt": "Testing laboratory with the flame, smoke and toxicity test machines",
+            "caption": "The testing laboratory."
+          },
+          {
+            "category": "lab",
+            "src": "http://localhost:3000/api/media/file/lab-oxygen-index-toxicity.webp",
+            "alt": "Technician at the oxygen index apparatus and toxicity tester",
+            "caption": "Oxygen index and toxicity testing."
+          },
+          {
+            "category": "lab",
+            "src": "http://localhost:3000/api/media/file/lab-height-gauge.webp",
+            "alt": "Digital height gauge reading on the granite surface table",
+            "caption": "Dimensional checks with a digital height gauge."
+          },
+          {
+            "category": "lab",
+            "src": "http://localhost:3000/api/media/file/lab-cold-chamber-hoses.webp",
+            "alt": "Hose assemblies fitted inside the low-temperature test chamber",
+            "caption": "Hose assemblies under test in the cold chamber."
+          },
+          {
+            "category": "machines",
+            "src": "http://localhost:3000/api/media/file/machine-din-abrasion-tester.webp",
+            "alt": "DIN abrasion tester with its abrasive drum",
+            "caption": "DIN abrasion tester."
+          },
+          {
+            "category": "machines",
+            "src": "http://localhost:3000/api/media/file/machine-mooney-viscometer.webp",
+            "alt": "Mooney viscometer with a rubber sample between the dies",
+            "caption": "Mooney viscometer for rubber compound."
+          },
+          {
+            "category": "machines",
+            "src": "http://localhost:3000/api/media/file/machine-fatigue-test-rig.webp",
+            "alt": "Fatigue test rig with its control panel and data-logging computer",
+            "caption": "Fatigue test rig and control panel."
+          },
+          {
+            "category": "people",
+            "src": "http://localhost:3000/api/media/file/people-surface-table-inspection.webp",
+            "alt": "Inspector measuring a part on the granite surface table",
+            "caption": "Dimensional inspection on the surface table."
+          },
+          {
+            "category": "people",
+            "src": "http://localhost:3000/api/media/file/people-cold-chamber-test.webp",
+            "alt": "Technician checking a hose in the cold chamber",
+            "caption": "Cold-chamber flexibility test."
+          },
+          {
+            "category": "departments",
+            "src": "http://localhost:3000/api/media/file/dept-fatigue-testing-lab.webp",
+            "alt": "Entrance to the fatigue testing lab with the test rig visible inside",
+            "caption": "Fatigue testing lab."
+          }
+        ]
       },
       "certificationsHeading": "Certification",
       "partnership": {
@@ -2796,7 +2929,12 @@
     "industries": {
       "hero": {
         "title": "Where VEXTRA products work.",
-        "lede": "The sectors we supply today, and the products we make for each."
+        "lede": "The sectors we supply today, and the products we make for each.",
+        "image": {
+          "src": "/assets/industries/hero-banner.webp",
+          "alt": "Hydraulic hoses with steel fittings in front of the Vaishno Rubber works at dusk, with earthmoving machines behind",
+          "caption": ""
+        }
       },
       "sectors": [
         {
@@ -2820,17 +2958,6 @@
             "alt": "Hydraulic hose assemblies with crimped steel fittings and blue dust caps",
             "caption": "Hydraulic hose assemblies with crimped fittings."
           }
-        },
-        {
-          "title": "Oil and gas distribution",
-          "category": "lpg",
-          "lead": "LPG hoses and hose assemblies for PSU oil companies and OEMs.",
-          "body": "LPG hoses to BS EN 1762 Type-D and IS 9573 Type-I and Type-II.",
-          "photo": {
-            "src": "",
-            "alt": "",
-            "caption": ""
-          }
         }
       ],
       "cta": {
@@ -2849,7 +2976,7 @@
         "items": [
           {
             "title": "VEXTRA hose catalogue",
-            "text": "Hydraulic, industrial, LPG and automotive hose data sheets, flow chart and installation guidance.",
+            "text": "Hydraulic, industrial and automotive hose data sheets, flow chart and installation guidance.",
             "href": "/documents/vextra-hose-catalogue.pdf"
           },
           {

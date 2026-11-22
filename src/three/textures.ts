@@ -77,6 +77,97 @@ export function makeMarkingTexture(text: string, aniso = 8): THREE.CanvasTexture
   return tex
 }
 
+/**
+ * Moulded-in part marking, e.g. "VRI-(09)/(26)": letters plus a ring round each number, as on the
+ * pads. Transparent background so it can sit on the rubber as a thin decal (use with alphaTest).
+ */
+export function makeMouldedMarking(parts: string[], w = 1024, h = 240, aniso = 8): THREE.CanvasTexture {
+  const c = document.createElement('canvas')
+  c.width = w
+  c.height = h
+  const ctx = c.getContext('2d')!
+  const size = h * 0.46
+  ctx.font = `600 ${size}px "Space Grotesk", "Helvetica Neue", Arial, sans-serif`
+  ctx.textBaseline = 'middle'
+  ctx.textAlign = 'left'
+  ctx.fillStyle = '#7b7f86'
+  ctx.strokeStyle = '#7b7f86'
+  ctx.lineWidth = h * 0.035
+  // parts starting with "(" get a ring round them
+  const gap = size * 0.28
+  const items = parts.map((p) => {
+    const ring = p.startsWith('(')
+    const text = ring ? p.slice(1) : p
+    return { text, ring, w: ctx.measureText(text).width + (ring ? size * 0.55 : 0) }
+  })
+  const total = items.reduce((s, i) => s + i.w, 0) + gap * (items.length - 1)
+  let x = (w - total) / 2
+  const y = h / 2
+  for (const it of items) {
+    if (it.ring) {
+      ctx.beginPath()
+      ctx.ellipse(x + it.w / 2, y, it.w / 2, size * 0.62, 0, 0, Math.PI * 2)
+      ctx.stroke()
+      ctx.fillText(it.text, x + size * 0.275, y + size * 0.03)
+    } else ctx.fillText(it.text, x, y + size * 0.03)
+    x += it.w + gap
+  }
+  const tex = new THREE.CanvasTexture(c)
+  tex.colorSpace = THREE.SRGBColorSpace
+  tex.anisotropy = aniso
+  return tex
+}
+
+/**
+ * Moulded identification label as on the gangway frame: a rounded plate in two panels (logo, then the
+ * date/batch lines), all lettering running bottom-to-top as on the part. The plate is slightly lighter
+ * than the rubber; transparent outside it so it can sit on the frame as a decal (use with alphaTest).
+ */
+export function makeLabelTexture(w = 512, h = 448, aniso = 8): THREE.CanvasTexture {
+  const c = document.createElement('canvas')
+  c.width = w
+  c.height = h
+  const ctx = c.getContext('2d')!
+  const ink = '#6a6e75'
+  const plate = (x: number, y: number, ww: number, hh: number, r: number) => {
+    ctx.beginPath()
+    ctx.roundRect(x, y, ww, hh, r)
+    ctx.fillStyle = '#1c1d21'
+    ctx.fill()
+    ctx.strokeStyle = '#2b2d32'
+    ctx.lineWidth = 9
+    ctx.stroke()
+    ctx.strokeStyle = '#121316'
+    ctx.lineWidth = 3
+    ctx.stroke()
+  }
+  plate(8, 8, w * 0.46 - 10, h - 16, 40)
+  plate(w * 0.46 + 4, 8, w * 0.54 - 12, h - 16, 40)
+  ctx.fillStyle = ink
+  ctx.textAlign = 'center'
+  ctx.textBaseline = 'middle'
+  // text lines run upward: rotate the canvas a quarter turn and draw along the new x axis
+  const line = (text: string, cx: number, cy: number, size: number, weight = 600, maxLen = h * 0.8) => {
+    ctx.save()
+    ctx.translate(cx, cy)
+    ctx.rotate(-Math.PI / 2)
+    ctx.font = `${weight} ${size}px "Space Grotesk", "Helvetica Neue", Arial, sans-serif`
+    const m = ctx.measureText(text).width
+    if (m > maxLen) ctx.scale(maxLen / m, 1)
+    ctx.fillText(text, 0, 0)
+    ctx.restore()
+  }
+  line('VEXTRA', w * 0.17, h * 0.5, h * 0.2, 700, h * 0.62)
+  line('VAISHNO RUBBER INDUSTRIES PVT. LTD.', w * 0.38, h * 0.5, h * 0.055, 600, h * 0.8)
+  line('MFG. MONTH & YEAR - 09/ 2026', w * 0.6, h * 0.5, h * 0.062, 600, h * 0.8)
+  line('BATCH / LOT NO. - 09/09', w * 0.74, h * 0.5, h * 0.062, 600, h * 0.8)
+  line('R', w * 0.87, h * 0.5, h * 0.07, 600)
+  const tex = new THREE.CanvasTexture(c)
+  tex.colorSpace = THREE.SRGBColorSpace
+  tex.anisotropy = aniso
+  return tex
+}
+
 /** Soft elliptical contact shadow (alpha gradient). */
 export function makeShadowTexture(): THREE.CanvasTexture {
   const c = document.createElement('canvas')

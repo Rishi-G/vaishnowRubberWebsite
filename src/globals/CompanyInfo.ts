@@ -1,5 +1,6 @@
 import type { GlobalConfig } from 'payload'
 import { revalidatePath } from 'next/cache'
+import { STRENGTH_ICONS } from '@/lib/strength-icons'
 
 const textRows = (name: string) => ({ name, type: 'array' as const, fields: [{ name: 'text', type: 'text' as const, required: true }] })
 
@@ -86,6 +87,12 @@ export const CompanyInfo: GlobalConfig = {
       fields: [
         { name: 'title', type: 'text', required: true },
         { name: 'detail', type: 'text' },
+        {
+          name: 'icon',
+          type: 'select',
+          options: STRENGTH_ICONS.map((i) => ({ label: i.label, value: i.value })),
+          admin: { description: 'Shown on the Company page. Leave empty to pick one from the title.' },
+        },
       ],
     },
   ],

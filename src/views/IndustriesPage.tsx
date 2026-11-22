@@ -5,7 +5,8 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import type { PageRoute } from '@/types'
 import { useSiteData } from '@/lib/site-context'
-import { ArtRail, Photo, SheetHero } from '@/components/site/graphics'
+import { Photo } from '@/components/site/graphics'
+import { HeroBanner } from '@/components/site/HeroBanner'
 import type { PageContent } from '@/seed/pages'
 
 interface Props {
@@ -14,31 +15,15 @@ interface Props {
   onOpenEnquiry: (productId?: string) => void
 }
 
-/** Line drawing of a gas cylinder with its hose, for the sector that has no photo yet. */
-function LpgDrawing() {
-  return (
-    <svg viewBox="0 0 420 300" className="h-full w-full" fill="none" strokeLinecap="round" aria-hidden="true">
-      <rect x="150" y="70" width="110" height="190" rx="46" stroke="#ffffff" strokeWidth="2.5" />
-      <path d="M150 120 H260 M150 215 H260" stroke="#ffffff" strokeOpacity="0.35" />
-      <path d="M185 70 V48 H225 V70" stroke="#ffffff" strokeWidth="2.5" />
-      <rect x="196" y="34" width="18" height="14" rx="2" fill="var(--color-brand-accent)" />
-      <path d="M214 41 C300 41 300 120 340 120 H395" stroke="var(--color-brand-accent)" strokeWidth="9" />
-      <path d="M395 108 V132" stroke="#8c939c" strokeWidth="9" />
-      <path d="M30 260 H390" stroke="#ffffff" strokeOpacity="0.25" strokeDasharray="6 6" />
-      <text x="30" y="285" fill="#cbd5e1" fontSize="13">LPG hose to BS EN 1762 and IS 9573</text>
-    </svg>
-  )
-}
-
 export const IndustriesPage: React.FC<Props> = ({ content: c }) => {
   const { products } = useSiteData()
   return (
     <div className="bg-paper">
-      <SheetHero
+      <HeroBanner
         crumbs={[{ label: 'Home', href: '/' }, { label: 'Industries' }]}
         title={c.hero.title}
         lede={c.hero.lede}
-        art={<ArtRail />}
+        image={c.hero.image}
       />
 
       {c.sectors.map((s, i) => {
@@ -51,9 +36,7 @@ export const IndustriesPage: React.FC<Props> = ({ content: c }) => {
                 {s.photo.src ? (
                   <Photo src={s.photo.src} alt={s.photo.alt} caption={s.photo.caption} className="[&_img]:aspect-[16/10]" />
                 ) : (
-                  <div className="aspect-[16/10] bg-ink p-6">
-                    <LpgDrawing />
-                  </div>
+                  <div className="grid aspect-[16/10] place-items-center bg-ink p-6 font-display text-2xl font-bold text-white/80">{s.title}</div>
                 )}
               </div>
               <div className={`lg:col-span-5 ${flip ? 'lg:order-1' : ''}`}>

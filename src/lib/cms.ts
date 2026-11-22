@@ -31,7 +31,7 @@ export interface CompanyFacts {
   capabilities: string[]
   certifications: Certification[]
   customers: { name: string; group: string }[]
-  strengths: { title: string; detail: string }[]
+  strengths: { title: string; detail: string; icon: string }[]
 }
 
 export const getPayloadClient = cache(() => getPayload({ config }))
@@ -114,7 +114,7 @@ export const getCompany = cache(async (): Promise<CompanyFacts> => {
     capabilities: texts(d.capabilities),
     certifications: (d.certifications ?? []).map((x: any) => ({ name: x.name, detail: x.detail ?? '', status: x.status ?? 'stated', documentUrl: uploadUrl(x.document) ?? x.documentUrl ?? '' })),
     customers: (d.customers ?? []).map((x: any) => ({ name: x.name, group: x.group })),
-    strengths: (d.strengths ?? []).map((x: any) => ({ title: x.title, detail: x.detail ?? '' })),
+    strengths: (d.strengths ?? []).map((x: any) => ({ title: x.title, detail: x.detail ?? '', icon: x.icon ?? '' })),
   }
 })
 

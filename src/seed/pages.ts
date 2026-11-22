@@ -5,6 +5,7 @@
  */
 import type { ProductCategory } from '@/types'
 import type { PictKind } from '@/components/site/graphics'
+import type { GalleryCategory } from '@/lib/gallery'
 
 const t = (...items: string[]) => items.map((text) => ({ text }))
 const photo = (src: string, alt: string, caption = '') => ({ src, alt, caption })
@@ -25,11 +26,11 @@ export const PAGES = {
     hero: {
       eyebrow: 'VEXTRA® · Vaishno Rubber Industries',
       heading: 'Rubber components and hoses for *Indian Railways* and industry.',
-      text: 'Made at our works in Moradabad: railway rubber-metal parts, and hydraulic, industrial, LPG and automotive hoses.',
+      text: 'Made at our works in Moradabad: railway rubber-metal parts, and hydraulic, industrial and automotive hoses.',
       primaryLabel: 'Product range',
       railwayPrimaryLabel: 'Railway range',
       secondaryLabel: 'Contact us',
-      tabs: { hydraulic: 'Hydraulic hoses', industrial: 'Industrial & LPG hoses', automotive: 'Automotive hoses', railway: 'Railway components' },
+      tabs: { hydraulic: 'Hydraulic hoses', industrial: 'Industrial hoses', automotive: 'Automotive hoses', railway: 'Railway components' },
       cover: {
         eyebrow: '02 — Cover',
         title: 'Built to take the knocks',
@@ -67,7 +68,7 @@ export const PAGES = {
       heading: 'The full VEXTRA hose range.',
       families: [
         { title: 'Hydraulic hoses', blurb: 'Wire and textile braided hoses to SAE 100, EN 853 and DIN 20022, plus SH33, jack and loader hoses.', categories: ['hydraulic'] as ProductCategory[], photo: photo('/assets/hydraulic-hose.jpg', 'Hydraulic hoses — VEXTRA') },
-        { title: 'Industrial & LPG hoses', blurb: 'Steam hoses to IS 10655, rock drill hoses to IS 446, and LPG hoses to BS EN 1762 and IS 9573.', categories: ['industrial', 'lpg'] as ProductCategory[], photo: photo('/assets/industrial-hoses.jpg', 'Industrial & LPG hoses — VEXTRA') },
+        { title: 'Industrial hoses', blurb: 'Steam hoses to IS 10655 and rock drill hoses to IS 446.', categories: ['industrial'] as ProductCategory[], photo: photo('/assets/industrial-hoses.jpg', 'Industrial hoses — VEXTRA') },
         { title: 'Automotive hoses', blurb: 'Governor, tractor trolley, CNG and air-conditioning suction hoses.', categories: ['automotive'] as ProductCategory[], photo: photo('/assets/automotive-hoses.jpg', 'Automotive hoses — VEXTRA') },
       ],
     },
@@ -120,6 +121,16 @@ export const PAGES = {
     hero: {
       title: 'Vaishno Rubber Industries Pvt. Ltd.',
       lede: 'Maker of VEXTRA hoses and railway rubber components, at a works in Moradabad, Uttar Pradesh.',
+      mode: 'image' as 'image' | 'collage',
+      image: photo('/assets/company/hero-banner.webp', 'VEXTRA hoses with crimped fittings and a bonded rubber-metal pad on a dark steel surface', ''),
+      collage: [
+        { src: '/assets/company/lab-bench-2.jpg', alt: 'Laboratory technician recording a test at the R&D bench' },
+        { src: '/assets/company/floor-yellow-line.jpg', alt: 'Rubber vestibule frame laid out on the works floor' },
+        { src: '/assets/company/hose-pallet.jpg', alt: 'Finished hose assemblies on a pallet at the works' },
+        { src: '/assets/company/em-pads-row.jpg', alt: 'Bonded rubber-metal elastomeric pads' },
+        { src: '/assets/company/hose-detail.jpg', alt: 'Braided hose with crimped steel fitting' },
+        { src: '/assets/company/floor-aerial-2.jpg', alt: 'Moulded rubber component on the shop floor, with stacked parts behind' },
+      ],
     },
     facts: {
       incorporatedLabel: 'Incorporated',
@@ -132,13 +143,27 @@ export const PAGES = {
       heading: 'A works built around rubber, steel and testing.',
       paragraph1: 'Vaishno Rubber Industries Pvt. Ltd. was incorporated on {incorporated} by {founders}. {profile}',
       paragraph2: 'The production unit in Moradabad (U.P.) is spread over {landArea}. The company also runs a laboratory (R&D) that tests the quality of each batch of rubber it makes.',
-      photo: photo('/assets/photos/hose-range.jpg', 'VEXTRA hose assemblies laid out on a pallet at the works', 'VEXTRA hose assemblies, photographed at the works.'),
+      photo: photo('/assets/company/floor-pallets.jpg', 'The works floor at Moradabad, with moulded parts stacked in the background', 'On the works floor at Moradabad.'),
     },
     strengthsHeading: 'Why buyers choose VEXTRA',
     plant: {
       heading: 'Manufacturing and testing',
       text: 'Equipment and facilities as listed by the company.',
-      photo: photo('/assets/photos/vestibule-label.jpg', 'Moulded VEXTRA label with month, year and batch number on a rubber vestibule', 'Each moulding carries the maker’s mark, month and year, and a batch number.'),
+      photo: photo('/assets/company/lab-bench-1.jpg', 'Laboratory bench with a hydraulic press, balance and microscope', 'The in-house laboratory (R&D), where each batch of rubber is tested.'),
+    },
+    gallery: {
+      heading: 'Inside the works',
+      text: 'The floor, the laboratory and the store at Moradabad. Pick a category to filter.',
+      items: [
+        { category: 'factory', src: '/assets/company/floor-yellow-line.jpg', alt: 'Works floor with a marked walkway and moulded parts on stacked racks', caption: 'Shop floor with marked walkways.' },
+        { category: 'factory', src: '/assets/company/floor-pallets.jpg', alt: 'Works floor with plastic pallets and stacked moulded parts', caption: 'Moulded parts staged on the floor.' },
+        { category: 'factory', src: '/assets/company/floor-aerial.jpg', alt: 'View from above of a rubber component on the works floor', caption: 'The floor, seen from above.' },
+        { category: 'factory', src: '/assets/company/floor-aerial-2.jpg', alt: 'View from above of a moulded component on the works floor', caption: '' },
+        { category: 'lab', src: '/assets/company/lab-bench-1.jpg', alt: 'Technician at the laboratory bench with a hydraulic press and microscope', caption: 'R&D laboratory bench.' },
+        { category: 'lab', src: '/assets/company/lab-bench-3.jpg', alt: 'Technician noting readings beside a balance and press', caption: 'Recording test readings.' },
+        { category: 'store', src: '/assets/company/hose-pallet-wide.jpg', alt: 'Finished hose assemblies laid out on pallets ready for dispatch', caption: 'Finished hoses staged for dispatch.' },
+        { category: 'store', src: '/assets/company/hose-pallet-fanned.jpg', alt: 'Finished hose assemblies fanned out on a pallet', caption: '' },
+      ] as { category: GalleryCategory; src: string; alt: string; caption: string }[],
     },
     certificationsHeading: 'Certification',
     partnership: {
@@ -153,6 +178,7 @@ export const PAGES = {
     hero: {
       title: 'Where VEXTRA products work.',
       lede: 'The sectors we supply today, and the products we make for each.',
+      image: photo('/assets/industries/hero-banner.webp', 'Hydraulic hoses with steel fittings in front of the Vaishno Rubber works at dusk, with earthmoving machines behind', ''),
     },
     sectors: [
       {
@@ -168,13 +194,6 @@ export const PAGES = {
         body: 'SAE 100 R1 and R2, SH33 extra-high-pressure, jack and loader hoses, with end fittings and adapters.',
         category: 'hydraulic' as ProductCategory,
         photo: photo('/assets/photos/hose-fittings.jpg', 'Hydraulic hose assemblies with crimped steel fittings and blue dust caps', 'Hydraulic hose assemblies with crimped fittings.'),
-      },
-      {
-        title: 'Oil and gas distribution',
-        lead: 'LPG hoses and hose assemblies for PSU oil companies and OEMs.',
-        body: 'LPG hoses to BS EN 1762 Type-D and IS 9573 Type-I and Type-II.',
-        category: 'lpg' as ProductCategory,
-        photo: photo('', ''),
       },
     ],
     cta: {
@@ -192,7 +211,7 @@ export const PAGES = {
     downloads: {
       heading: 'Downloads',
       items: [
-        { title: 'VEXTRA hose catalogue', text: 'Hydraulic, industrial, LPG and automotive hose data sheets, flow chart and installation guidance.', href: '/documents/vextra-hose-catalogue.pdf' },
+        { title: 'VEXTRA hose catalogue', text: 'Hydraulic, industrial and automotive hose data sheets, flow chart and installation guidance.', href: '/documents/vextra-hose-catalogue.pdf' },
         { title: 'ISO 9001:2015 certificate (BSCIC)', text: 'Quality Management System certificate issued by BSCIC Certifications Pvt. Ltd., valid to 5 December 2027.', href: '/documents/iso-9001-bscic-certificate.pdf' },
         { title: 'ISO 9001:2015 certificate (QFS)', text: 'Quality Management System certificate issued by QFS Management Systems LLP, valid to 14 March 2027.', href: '/documents/iso-9001-qfs-certificate.pdf' },
         { title: 'ISO 14001:2015 certificate', text: 'Environmental Management System certificate issued by QFS Management Systems LLP.', href: '/documents/iso-14001-certificate.pdf' },

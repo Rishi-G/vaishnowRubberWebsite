@@ -6,7 +6,10 @@ import { Check, ExternalLink, FileCheck2 } from 'lucide-react'
 import type { PageRoute } from '@/types'
 import { useSiteData } from '@/lib/site-context'
 import { CertBadge, certKind } from '@/components/site/CertBadge'
-import { ArtHose, Photo, SheetHero } from '@/components/site/graphics'
+import { Photo } from '@/components/site/graphics'
+import { CollageBanner, PhotoGallery } from '@/components/site/CompanyMedia'
+import { HeroBanner } from '@/components/site/HeroBanner'
+import { StrengthsSection } from '@/components/site/Strengths'
 import { fill } from '@/lib/content'
 import type { PageContent } from '@/seed/pages'
 
@@ -20,14 +23,15 @@ export const CompanyPage: React.FC<Props> = ({ content: c }) => {
   const { company } = useSiteData()
   const vars = { incorporated: company.incorporated, founders: company.founders.join(' and '), profile: company.profile, landArea: company.landArea.toLowerCase() }
 
+  const crumbs = [{ label: 'Home', href: '/' }, { label: 'Company' }]
+
   return (
     <div className="bg-paper">
-      <SheetHero
-        crumbs={[{ label: 'Home', href: '/' }, { label: 'Company' }]}
-        title={c.hero.title}
-        lede={c.hero.lede}
-        art={<ArtHose />}
-      />
+      {c.hero.mode === 'collage' && c.hero.collage.some((p) => p.src) ? (
+        <CollageBanner crumbs={crumbs} title={c.hero.title} lede={c.hero.lede} photos={c.hero.collage} />
+      ) : (
+        <HeroBanner crumbs={crumbs} title={c.hero.title} lede={c.hero.lede} image={c.hero.image} />
+      )}
 
       {/* the facts, set large */}
       <section className="border-b border-slate-200 bg-white">
@@ -60,20 +64,8 @@ export const CompanyPage: React.FC<Props> = ({ content: c }) => {
         {c.profile.photo.src && <Photo src={c.profile.photo.src} alt={c.profile.photo.alt} caption={c.profile.photo.caption} className="lg:col-span-6" />}
       </section>
 
-      {/* strengths as statements */}
-      <section className="bg-white py-16 lg:py-24">
-        <div className="container">
-          <h2 className="max-w-2xl font-display text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl">{c.strengthsHeading}</h2>
-          <ul className="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-2">
-            {company.strengths.map((s) => (
-              <li key={s.title} className="border-l-4 border-brand-accent pl-5">
-                <h3 className="font-display text-xl font-bold text-ink">{s.title}</h3>
-                <p className="mt-2 max-w-md text-[15px] leading-relaxed text-slate-600">{s.detail}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      {/* strengths as icon cards */}
+      <StrengthsSection heading={c.strengthsHeading} items={company.strengths} />
 
       {/* plant, on ink */}
       <section className="bg-ink py-16 text-white lg:py-24">
@@ -93,6 +85,8 @@ export const CompanyPage: React.FC<Props> = ({ content: c }) => {
           </ul>
         </div>
       </section>
+
+      <PhotoGallery heading={c.gallery.heading} text={c.gallery.text} items={c.gallery.items} />
 
       {/* certification */}
       <section className="container py-16 lg:py-24">

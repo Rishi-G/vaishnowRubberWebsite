@@ -48,7 +48,6 @@ function table(code: (dash: string) => string, rows: string): ProductSpecItem[] 
 const IMG: Record<ProductCategory, string> = {
   hydraulic: '/assets/hydraulic-hose.jpg',
   industrial: '/assets/industrial-hoses.jpg',
-  lpg: '/assets/industrial-hoses.jpg',
   automotive: '/assets/automotive-hoses.jpg',
   railway: '',
 }
@@ -56,7 +55,6 @@ const LABEL: Record<ProductCategory, string> = {
   railway: 'Railway Components',
   hydraulic: 'Hydraulic Hoses',
   industrial: 'Industrial Hoses',
-  lpg: 'LPG Hoses',
   automotive: 'Automotive Hoses',
 }
 
@@ -144,13 +142,17 @@ export const PRODUCTS: Product[] = [
     `Elastomeric pads (Design-B) supplied to Indian Railways and railway OEMs. ${WORKS}`,
     ['Indian Railways', 'Railway OEMs'],
   ),
-  component(
-    'air-brake-hose-coupling',
-    'Air Brake Hose Coupling (BP & FP)',
-    'Brake pipe and feed pipe hose couplings for railway brake systems',
-    `Connection for brake system and air brake hose coupling for brake pipe (BP) and feed pipe (FP), used in railway applications. ${WORKS}`,
-    ['Indian Railways', 'Railway OEMs'],
-  ),
+  {
+    ...component(
+      'air-brake-hose-coupling',
+      "Air Brake Hose Assembly (Feed Pipe & Brake Pipe)",
+      "Reinforced rubber air brake hose assemblies for brake pipe (BP) and feed pipe (FP)",
+      "Air Brake Hose Assembly is a critical pneumatic connection used between railway vehicles for the transmission of compressed air in the braking system. The hose assembly comprises a reinforced rubber hose with end fittings and is designed to withstand severe pressure, vibration, weathering, and mechanical stresses encountered in railway service.",
+      ["Passenger Coaches", "Freight Wagons", "EMUs", "MEMUs", "DEMUs", "Locomotives"],
+    ),
+    standard: "Conforming to AAR M-601",
+    features: ["Brake Pipe (BP) Hose — transmits brake control pressure throughout the train", "Feed Pipe (FP) Hose — supplies compressed air for charging auxiliary reservoirs and brake systems"],
+  },
   component(
     'inter-car-gangway-mounting',
     'Inter-car Gangway Mounting (Vestibules)',
@@ -486,58 +488,6 @@ export const PRODUCTS: Product[] = [
 32|51|2"|63.5|14|200|55|800|-`,
   }),
 
-  /* — LPG hoses — */
-  hose({
-    id: 'lpg-hose-en-1762-type-d',
-    name: 'LPG Hose — BS EN 1762 Type-D',
-    category: 'lpg',
-    standard: 'BS EN 1762 Type-D',
-    tagline: 'Single wire braided LPG hose',
-    tube: 'Synthetic rubber, resistant to LPG',
-    reinforcement: 'One high tensile steel wire braided',
-    cover: OIL_COVER,
-    temp: '-40°C to +70°C',
-    fluid: 'LPG',
-    code: (d) => `1762D - ${d}`,
-    rows: `
-8|12|1/2"|22.7|25|363|100|1450|100
-10|16|5/8"|25.4|25|363|100|1450|125
-12|19|3/4"|30.5|25|363|100|1450|160
-16|25|1"|37.5|25|363|100|1450|200`,
-  }),
-  hose({
-    id: 'lpg-hose-is-9573-type-ii',
-    name: 'LPG Hose — IS 9573 Type-II',
-    category: 'lpg',
-    standard: 'IS 9573 Type-II',
-    tagline: 'Single wire braided LPG hose with orange cover',
-    tube: 'Synthetic rubber, resistant to LPG',
-    reinforcement: 'One high tensile steel wire braided',
-    cover: 'Oil & weather resistant synthetic rubber, orange colour',
-    temp: '-40°C to +70°C',
-    fluid: 'LPG',
-    coverColor: 0xd9741a,
-    code: (d) => `95734 - ${d}`,
-    rows: `
-5|8|5/16"|15.0|10|145|50|725|95
-6|10|3/8"|18.0|10|145|50|725|120
-8|12|1/2"|20.2|10|145|50|725|150`,
-  }),
-  hose({
-    id: 'lpg-hose-is-9573-type-i',
-    name: 'LPG Hose — IS 9573 Type-I (ARAI Approved)',
-    category: 'lpg',
-    standard: 'IS 9573 Type-I — ARAI Approved',
-    tagline: 'Single wire braided LPG hose',
-    tube: 'Synthetic rubber, resistant to LPG',
-    reinforcement: 'One high tensile steel wire braided',
-    cover: OIL_COVER,
-    temp: '-40°C to +70°C',
-    fluid: 'LPG',
-    code: (d) => `9573-${d}`,
-    rows: `4|6|1/4"|13.2|25|363|125|1813|70`,
-  }),
-
   /* — Automotive hoses — */
   hose({
     id: 'governor-hose',
@@ -644,8 +594,7 @@ photos('inter-car-gangway-mounting', 'vestibule', 5, 'Rubber vestibule for passe
 export const CATEGORIES = [
   { slug: 'railway', name: 'Railway Components', tabLabel: 'Railway components', shortLabel: 'Railway', enquiryLabel: '' },
   { slug: 'hydraulic', name: 'Hydraulic Hoses', tabLabel: 'Hydraulic hoses', shortLabel: 'Hydraulic', enquiryLabel: 'Hydraulic Hoses (SAE 100 R1, R2, SH33, Jack)' },
-  { slug: 'industrial', name: 'Industrial Hoses', tabLabel: 'Industrial hoses', shortLabel: 'Industrial', enquiryLabel: 'Industrial Hoses (Steam, Rock Drill, LPG)' },
-  { slug: 'lpg', name: 'LPG Hoses', tabLabel: 'LPG hoses', shortLabel: 'LPG', enquiryLabel: '' },
+  { slug: 'industrial', name: 'Industrial Hoses', tabLabel: 'Industrial hoses', shortLabel: 'Industrial', enquiryLabel: 'Industrial Hoses (Steam, Rock Drill)' },
   { slug: 'automotive', name: 'Automotive Hoses', tabLabel: 'Automotive hoses', shortLabel: 'Automotive', enquiryLabel: 'Automotive Hoses (A/C, CNG, Governor)' },
 ]
 
@@ -666,7 +615,7 @@ export const COMPANY = {
   socials: [] as { platform: string; url: string }[],
   emails: ['info@vaishnorubber.com', 'satvir21@gmail.com'],
   profile:
-    'The company makes wire and textile braided hoses and hose assemblies (LPG, industrial and hydraulic hoses) conforming to DIN, EN, SAE, IS and BS specifications, alongside railway rubber and rubber-metal components. Long-length hoses are produced on flexible nylon mandrels for capacity and consistent quality.',
+    'The company makes wire and textile braided hoses and hose assemblies (industrial and hydraulic hoses) conforming to DIN, EN, SAE, IS and BS specifications, alongside railway rubber and rubber-metal components. Long-length hoses are produced on flexible nylon mandrels for capacity and consistent quality.',
   capabilities: [
     'In-house compound mixing (intermix & kneader)',
     'Automated rubber injection moulding — Klöckner DESMA Elastomertechnik GmbH, Germany',
@@ -726,11 +675,11 @@ export const COMPANY = {
     { name: 'DCM Shriram Industries Limited', group: 'Railway OEMs' },
   ],
   strengths: [
-    { title: 'Specialised rubber products', detail: 'High-quality rubber products for demanding service.' },
-    { title: 'Indian Railways expertise', detail: 'RDSO and Indian Railways product expertise.' },
-    { title: 'Advanced testing & quality control', detail: 'In-house laboratory with rheometer, ozone, cold-chamber and fatigue testing.' },
-    { title: 'Integrated production & assembly', detail: 'Compounding, moulding, hose production and assembly in one works.' },
-    { title: 'Consistent supply', detail: 'Consistent production and on-time delivery.' },
+    { icon: 'layers' as const, title: 'Specialised rubber products', detail: 'High-quality rubber products for demanding service.' },
+    { icon: 'train' as const, title: 'Indian Railways expertise', detail: 'RDSO and Indian Railways product expertise.' },
+    { icon: 'flask' as const, title: 'Advanced testing & quality control', detail: 'In-house laboratory with rheometer, ozone, cold-chamber and fatigue testing.' },
+    { icon: 'factory' as const, title: 'Integrated production & assembly', detail: 'Compounding, moulding, hose production and assembly in one works.' },
+    { icon: 'truck' as const, title: 'Consistent supply', detail: 'Consistent production and on-time delivery.' },
   ],
 }
 
@@ -798,7 +747,7 @@ export const NAVIGATION = {
   megaColumns: [
     { title: 'Railway components', categories: ['railway'], maxItems: 8 },
     { title: 'Hydraulic hoses', categories: ['hydraulic'], maxItems: 6 },
-    { title: 'Industrial & LPG hoses', categories: ['industrial', 'lpg'], maxItems: 6 },
+    { title: 'Industrial hoses', categories: ['industrial'], maxItems: 6 },
     { title: 'Automotive hoses', categories: ['automotive'], maxItems: 6 },
   ] as { title: string; categories: ProductCategory[]; maxItems: number }[],
   catalogueCard: {
@@ -816,7 +765,6 @@ export const NAVIGATION = {
     { label: 'Railway components', href: '/products?category=railway' },
     { label: 'Hydraulic hoses', href: '/products?category=hydraulic' },
     { label: 'Industrial hoses', href: '/products?category=industrial' },
-    { label: 'LPG hoses', href: '/products?category=lpg' },
     { label: 'Automotive hoses', href: '/products?category=automotive' },
   ],
   footerCompanyLinks: [

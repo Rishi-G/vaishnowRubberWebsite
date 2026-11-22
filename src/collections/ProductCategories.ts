@@ -2,7 +2,7 @@ import type { CollectionConfig } from 'payload'
 import { revalidatePath } from 'next/cache'
 
 /**
- * Product categories. The slug is the URL key (/products?category=lpg) and must not change once
+ * Product categories. The slug is the URL key (/products?category=hydraulic) and must not change once
  * products use it. The slug "railway" switches on the railway-component layouts (3D action viewer,
  * home railway section), so keep it for railway parts.
  */
@@ -36,7 +36,7 @@ export const ProductCategories: CollectionConfig = {
       unique: true,
       index: true,
       validate: (v: string | null | undefined) => (v && /^[a-z0-9-]+$/.test(v) ? true : 'Lowercase letters, numbers and dashes only'),
-      admin: { position: 'sidebar', description: 'URL key, e.g. lpg → /products?category=lpg. Do not change once in use.' },
+      admin: { position: 'sidebar', description: 'URL key, e.g. hydraulic → /products?category=hydraulic. Do not change once in use.' },
     },
     { name: 'order', type: 'number', defaultValue: 0, admin: { position: 'sidebar' } },
     {

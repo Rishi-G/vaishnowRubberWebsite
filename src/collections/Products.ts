@@ -163,7 +163,7 @@ export const Products: CollectionConfig = {
     {
       name: 'coverColor',
       type: 'number',
-      admin: { description: '3D model cover colour as a decimal RGB integer (e.g. orange LPG hose = 14250014). Empty = black.' },
+      admin: { description: '3D model cover colour as a decimal RGB integer (e.g. an orange cover = 14250014). Empty = black.' },
     },
     {
       name: 'construction',

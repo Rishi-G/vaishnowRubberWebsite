@@ -36,10 +36,10 @@ const pickShots = () =>
  */
 /** Hero slides: each hose family is told by one representative hose, with the same scroll story; railway has its own story. */
 const FAMILIES = [
+  { key: 'railway', slug: '' },
   { key: 'hydraulic', slug: 'sae-100-r2' },
   { key: 'industrial', slug: 'steam-hose-type-2' },
   { key: 'automotive', slug: 'governor-hose' },
-  { key: 'railway', slug: '' },
 ] as const
 
 export type FamilyKey = (typeof FAMILIES)[number]['key']
@@ -346,7 +346,7 @@ function FamilyTabs({ labels, family, onChoose }: { labels: HeroContent['tabs'];
 }
 
 export function HeroStory({ hero }: { hero: HeroContent }) {
-  const [family, setFamily] = useState<FamilyKey>('hydraulic')
+  const [family, setFamily] = useState<FamilyKey>('railway')
   const triggerRef = useRef<ScrollTrigger | null>(null)
   const choose = (key: FamilyKey) => {
     if (key === family) return

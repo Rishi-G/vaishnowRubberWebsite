@@ -79,7 +79,7 @@ export const ProductDetailPage: React.FC<Props> = ({ productId, onOpenEnquiry })
           {view === 'gallery' ? (
             <SlideshowViewer product={product} />
           ) : view === 'model' ? (
-            product.modelUrl ? <ModelViewer product={product} /> : hose ? <HoseViewer product={product} /> : <DemoViewer slug={product.id} name={product.name} heightClass="h-[360px] sm:h-[500px]" />
+            product.modelUrl ? <ModelViewer product={product} /> : hose ? <HoseViewer product={product} /> : <DemoViewer slug={product.id} name={product.name} heightClass="h-[360px] sm:h-[500px]" showParts />
           ) : product.image ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={product.image} alt={product.name} className="max-h-[420px] w-full rounded-md border border-slate-200 bg-slate-50 object-contain" />

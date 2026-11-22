@@ -34,6 +34,9 @@ export class DemoStage extends Studio {
   private pool = new Map<string, DemoModel>()
   private faded = new WeakSet<DemoModel>()
   private wire = false
+  /** hover-glow copies of materials, made on demand (a material can be shared between parts) */
+  private glowOf = new Map<THREE.Material, THREE.Material>()
+  private glowing: THREE.Mesh[] = []
 
   constructor(canvas: HTMLCanvasElement, slug: string, opts: StudioOptions = {}) {
     super(canvas, { ...opts, shadowY: -1.7, shadowSize: [12, 5] })
@@ -45,6 +48,7 @@ export class DemoStage extends Studio {
       this.scene.remove(this.model.group)
       this.model.dispose()
     }
+    this.glowing = []
     this.model = buildRailwayModel(slug)
     this.scene.add(this.model.group)
     this.state.action = 0
@@ -76,6 +80,53 @@ export class DemoStage extends Studio {
           mm.userData.solid = undefined
         }
       }
+    })
+    this.invalidate()
+  }
+
+  private meshesOf(objects: THREE.Object3D[]) {
+    const out = new Set<THREE.Mesh>()
+    for (const o of objects) o.traverse((c) => (c as THREE.Mesh).isMesh && out.add(c as THREE.Mesh))
+    return out
+  }
+
+  /** tints one part of the model blue; null clears it */
+  setHighlight(id: string | null) {
+    for (const m of this.glowing) {
+      const orig = m.userData.solidMat as THREE.Material | undefined
+      if (orig) m.material = orig
+      m.userData.solidMat = undefined
+    }
+    this.glowing = []
+    const part = id ? this.model.parts?.find((q) => q.id === id) : undefined
+    if (part) {
+      for (const m of this.meshesOf(part.objects)) {
+        if (Array.isArray(m.material)) continue
+        let g = this.glowOf.get(m.material)
+        if (!g) {
+          g = m.material.clone()
+          const gm = g as THREE.MeshStandardMaterial
+          if (gm.emissive) {
+            gm.emissive.setHex(0x1b7fd1)
+            gm.emissiveIntensity = 0.45
+          }
+          this.glowOf.set(m.material, g)
+        }
+        m.userData.solidMat = m.material
+        m.material = g
+        this.glowing.push(m)
+      }
+    }
+    this.invalidate()
+  }
+
+  /** shows one part on its own (everything else hidden); null shows the whole model */
+  setIsolate(id: string | null) {
+    const part = id ? this.model.parts?.find((q) => q.id === id) : undefined
+    const keep = part ? this.meshesOf(part.objects) : null
+    this.model.group.traverse((c) => {
+      const m = c as THREE.Mesh
+      if (m.isMesh) m.visible = !keep || keep.has(m)
     })
     this.invalidate()
   }
@@ -154,6 +205,8 @@ export class DemoStage extends Studio {
   }
 
   protected disposeContent() {
+    this.glowOf.forEach((m) => m.dispose())
+    this.glowOf.clear()
     this.model?.dispose()
     this.pool.forEach((m) => m.dispose())
     this.pool.clear()

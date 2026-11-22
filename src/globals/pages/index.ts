@@ -1,5 +1,6 @@
-import type { Field } from 'payload'
+import type { Field, GroupField } from 'payload'
 import { group, hero, link, list, pageGlobal, photo, text, textarea } from './fields'
+import { GALLERY_CATEGORIES } from '@/lib/gallery'
 
 const button = (): Field[] => [
   { type: 'row', fields: [text('buttonLabel', 'Button label', 40), link('buttonHref', 'Button link')] },
@@ -17,8 +18,46 @@ export const ContactPageGlobal = pageGlobal('page-contact', 'Contact page', '/co
   ], 'In the thank-you text, {phone} is replaced by the phone number from Company Info.'),
 ])
 
+/** An image inside a list: an upload wins, otherwise the path to a file in /public. */
+const imageFields = (): Field[] => [
+  { name: 'file', label: 'Upload', type: 'upload', relationTo: 'media' },
+  {
+    type: 'row',
+    fields: [
+      { name: 'src', label: 'Or file path', type: 'text', admin: { description: 'e.g. /assets/company/lab-bench-1.jpg' } },
+      { name: 'alt', label: 'Alt text (describe the image)', type: 'text', maxLength: 200 },
+    ],
+  },
+]
+
 export const CompanyPageGlobal = pageGlobal('page-company', 'Company page', '/company', [
-  hero(),
+  group('hero', 'Page header', [
+    text('title', 'Heading', 120),
+    textarea('lede', 'Intro line', 300),
+    {
+      name: 'mode',
+      label: 'Header style',
+      type: 'select',
+      defaultValue: 'image',
+      options: [
+        { label: 'One banner image', value: 'image' },
+        { label: 'Photo collage (up to 6 photos blended behind the heading)', value: 'collage' },
+      ],
+      admin: { description: 'Choose what sits behind the page heading. The matching photo field appears below.' },
+    },
+    {
+      ...(photo('image', 'Banner image') as GroupField),
+      admin: { description: 'A wide photo with an empty dark area on the left for the heading.', condition: (_data, sibling) => sibling?.mode !== 'collage' },
+    },
+    {
+      name: 'collage',
+      label: 'Header photo collage',
+      type: 'array',
+      maxRows: 6,
+      admin: { description: 'Up to 6 photos, blended side by side behind the heading.', condition: (_data, sibling) => sibling?.mode === 'collage' },
+      fields: imageFields(),
+    },
+  ]),
   group('facts', 'Facts row (values come from Company Info)', [
     { type: 'row', fields: [text('incorporatedLabel', 'Incorporated label', 40), text('areaLabel', 'Works area label', 40)] },
     { type: 'row', fields: [text('foundersLabel', 'Founders label', 40), text('locationLabel', 'Location label', 40)] },
@@ -32,17 +71,45 @@ export const CompanyPageGlobal = pageGlobal('page-company', 'Company page', '/co
   ], 'Tokens filled from Company Info: {incorporated}, {founders}, {profile}, {landArea}.'),
   text('strengthsHeading', 'Strengths heading (strengths are edited in Company Info)', 120),
   group('plant', 'Manufacturing section (equipment list is edited in Company Info)', [text('heading', 'Heading', 120), textarea('text', 'Text', 300), photo()]),
+  group('gallery', 'Photo gallery', [
+    text('heading', 'Heading', 120),
+    textarea('text', 'Text', 300),
+    {
+      name: 'items',
+      label: 'Photos',
+      type: 'array',
+      admin: { description: 'Each photo goes under one category; visitors can filter by category. A category with no photos is not shown.' },
+      fields: [
+        {
+          name: 'category',
+          type: 'select',
+          required: true,
+          defaultValue: 'factory',
+          options: GALLERY_CATEGORIES.map((c) => ({ label: c.label, value: c.value })),
+        },
+        ...imageFields(),
+        { name: 'caption', type: 'text', maxLength: 200 },
+      ],
+    },
+  ]),
   text('certificationsHeading', 'Certification heading (certificates are edited in Company Info)', 80),
   group('partnership', 'Blue band at the bottom', [text('heading', 'Heading', 120), textarea('text', 'Text', 400), ...button()]),
 ])
 
 export const IndustriesPageGlobal = pageGlobal('page-industries', 'Industries page', '/industries', [
-  hero(),
+  group('hero', 'Page header', [
+    text('title', 'Heading', 120),
+    textarea('lede', 'Intro line', 300),
+    {
+      ...(photo('image', 'Banner image') as GroupField),
+      admin: { description: 'A wide photo with an empty dark area on the left for the heading.' },
+    },
+  ]),
   {
     name: 'sectors',
     label: 'Sectors',
     type: 'array',
-    admin: { description: 'Each sector lists up to 8 products of its category. Leave the photo empty for the line drawing.' },
+    admin: { description: 'Each sector lists up to 8 products of its category. Add a photo for each sector.' },
     fields: [
       { type: 'row', fields: [{ name: 'title', type: 'text', required: true, maxLength: 80 }, { name: 'category', type: 'relationship', relationTo: 'product-categories', required: true }] },
       textarea('lead', 'Lead sentence', 300),
@@ -117,7 +184,7 @@ export const HomePageGlobal = pageGlobal('page-home', 'Home page', '/', [
             textarea('text', 'Intro line', 300),
             { type: 'row', fields: [text('primaryLabel', 'Main button (hoses)', 40), text('railwayPrimaryLabel', 'Main button (railway)', 40), text('secondaryLabel', 'Second button', 40)] },
             group('tabs', 'Family tabs', [
-              { type: 'row', fields: [text('hydraulic', 'Hydraulic', 40), text('industrial', 'Industrial & LPG', 40)] },
+              { type: 'row', fields: [text('hydraulic', 'Hydraulic', 40), text('industrial', 'Industrial', 40)] },
               { type: 'row', fields: [text('automotive', 'Automotive', 40), text('railway', 'Railway', 40)] },
             ]),
             chapter('cover', 'Scroll step 2 — cover', '{cover}'),

@@ -43,7 +43,7 @@ export interface CompanyFacts {
   capabilities: string[]
   certifications: Certification[]
   customers: { name: string; group: string }[]
-  strengths: { title: string; detail: string }[]
+  strengths: { title: string; detail: string; icon: string }[]
 }
 
 export const getProducts = cache(async (): Promise<Product[]> => snap.products)

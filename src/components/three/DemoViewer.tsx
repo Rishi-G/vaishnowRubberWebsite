@@ -5,12 +5,15 @@ import { Box, Maximize2, Minimize2, Sun, Pause, Play, RotateCcw, ZoomIn, ZoomOut
 import { useDemoStage } from './useStage'
 import { useViewerGestures } from './useViewerGestures'
 import { useFullscreen } from './useFullscreen'
+import type { DemoPart } from '@/three/kit'
 
 interface Props {
   slug: string
   name: string
   /** tailwind height classes for the viewport */
   heightClass?: string
+  /** list the model's components in a side panel (product pages) */
+  showParts?: boolean
 }
 
 const REST = { rotY: -0.55, rotX: 0.32, zoom: 1 }
@@ -20,7 +23,7 @@ const REST = { rotY: -0.55, rotX: 0.32, zoom: 1 }
  * Autoplay loops while the viewer is on screen; the slider scrubs it by hand.
  * Everything on the model is driven by one number: stage.state.action.
  */
-export function DemoViewer({ slug, name, heightClass = 'h-[360px] sm:h-[460px]' }: Props) {
+export function DemoViewer({ slug, name, heightClass = 'h-[360px] sm:h-[460px]', showParts = false }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const wrapRef = useRef<HTMLDivElement>(null)
   const { stage, status } = useDemoStage(canvasRef, slug)
@@ -28,6 +31,10 @@ export function DemoViewer({ slug, name, heightClass = 'h-[360px] sm:h-[460px]' 
   const [action, setAction] = useState(0)
   const [caption, setCaption] = useState<{ title: string; caption: string } | null>(null)
   const [onScreen, setOnScreen] = useState(true)
+  const [parts, setParts] = useState<DemoPart[]>([])
+  const [heading, setHeading] = useState('Construction')
+  const [active, setActive] = useState<string | null>(null)
+  const [isolated, setIsolated] = useState<string | null>(null)
   const [wire, setWire] = useState(false)
   const [real, setReal] = useState(false)
   const stageRef = useRef<HTMLDivElement>(null)
@@ -41,6 +48,10 @@ export function DemoViewer({ slug, name, heightClass = 'h-[360px] sm:h-[460px]' 
   useEffect(() => {
     if (!stage) return
     setCaption(stage.model.action)
+    setParts(stage.model.parts ?? [])
+    setHeading(stage.model.partsHeading ?? 'Construction')
+    setActive(null)
+    setIsolated(null)
     // realistic lighting starts on where the GPU can afford it
     stage.setRealistic(stage.highQuality)
     setReal(stage.highQuality)
@@ -97,8 +108,18 @@ export function DemoViewer({ slug, name, heightClass = 'h-[360px] sm:h-[460px]' 
     setWire(on)
     stage?.setWireframe(on)
   }
+  const highlight = (id: string | null) => {
+    setActive(id)
+    stage?.setHighlight(id)
+  }
+  const isolate = (id: string | null) => {
+    setIsolated(id)
+    stage?.setIsolate(id)
+  }
   const reset = () => {
     if (!stage) return
+    highlight(null)
+    isolate(null)
     Object.assign(stage.state, REST)
     wireframe(false)
     stage.invalidate()
@@ -116,9 +137,18 @@ export function DemoViewer({ slug, name, heightClass = 'h-[360px] sm:h-[460px]' 
   })
 
   const failed = status === 'unsupported' || status === 'lost'
+  const hasParts = showParts && parts.length > 1
 
   return (
-    <div ref={wrapRef} className={full ? 'fixed inset-0 z-[100] flex flex-col overflow-hidden bg-white' : 'overflow-hidden rounded-md border border-slate-200 bg-white'}>
+    <div
+      ref={wrapRef}
+      className={
+        full
+          ? `fixed inset-0 z-[100] overflow-hidden bg-white ${hasParts ? 'flex flex-col lg:grid lg:grid-cols-[1fr_22rem] lg:grid-rows-1' : 'flex flex-col'}`
+          : `overflow-hidden rounded-md border border-slate-200 bg-white ${hasParts ? 'grid lg:grid-cols-[1fr_20rem]' : ''}`
+      }
+    >
+      <div className={full ? 'flex min-h-0 flex-1 flex-col' : ''}>
       <div ref={stageRef} className={`relative ${full ? 'min-h-0 flex-1' : heightClass} touch-pan-y select-none`} style={{ background: 'var(--stage-bg)' }}>
         <div className="pointer-events-none absolute inset-0 bg-blueprint-grid opacity-50" />
         <canvas
@@ -173,6 +203,40 @@ export function DemoViewer({ slug, name, heightClass = 'h-[360px] sm:h-[460px]' 
           </button>
         </div>
       </div>
+      </div>
+
+      {hasParts && (
+        <aside className={`border-t border-slate-200 p-4 lg:border-l lg:border-t-0 ${full ? 'max-h-[38vh] overflow-y-auto lg:max-h-none' : ''}`}>
+          <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-brand-blue">{heading}</h3>
+          <p className="mt-1 text-xs text-slate-500">Hover a part to find it, click to see it on its own.</p>
+          <ol className="mt-3 space-y-1">
+            {parts.map((p, i) => {
+              const on = isolated === p.id
+              return (
+                <li key={p.id}>
+                  <button
+                    onMouseEnter={() => highlight(p.id)}
+                    onMouseLeave={() => highlight(null)}
+                    onFocus={() => highlight(p.id)}
+                    onBlur={() => highlight(null)}
+                    onClick={() => isolate(on ? null : p.id)}
+                    aria-pressed={on}
+                    className={`w-full rounded-sm border px-3 py-2 text-left transition-colors ${on ? 'border-brand-blue bg-blue-50' : active === p.id ? 'border-slate-300 bg-slate-50' : 'border-transparent hover:bg-slate-50'}`}
+                  >
+                    <span className="font-mono text-[10px] text-slate-400">{String(i + 1).padStart(2, '0')}</span>{' '}
+                    <span className="text-sm font-semibold text-slate-900">{p.label}</span>
+                    {on && <span className="ml-2 font-mono text-[10px] font-bold uppercase tracking-wider text-brand-blue">shown alone</span>}
+                    {p.detail && <span className="mt-0.5 block text-xs leading-snug text-slate-600">{p.detail}</span>}
+                  </button>
+                </li>
+              )
+            })}
+          </ol>
+          {isolated && (
+            <button onClick={() => isolate(null)} className="btn btn-secondary btn-sm mt-3 w-full">Show all parts</button>
+          )}
+        </aside>
+      )}
     </div>
   )
 }
