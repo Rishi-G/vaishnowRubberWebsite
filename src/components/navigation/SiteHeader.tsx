@@ -83,6 +83,27 @@ export const SiteHeader: React.FC<Props> = ({ currentRoute, onOpenEnquiry }) => 
     }
   }, [drawer])
 
+  // Home is one long page: while it is on screen, highlight the menu item of the section being read.
+  // A section counts as current once its top has passed just under the header.
+  const [section, setSection] = useState<'home' | 'products' | 'company'>('home')
+  useEffect(() => {
+    if (currentRoute !== '/') return
+    // two measurements per scroll event; setState with an unchanged value does not re-render
+    const update = () => {
+      const line = (headerRef.current?.getBoundingClientRect().height ?? 106) + 80
+      const passed = (id: string) => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= line
+      setSection(passed('company') ? 'company' : passed('products') ? 'products' : 'home')
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [currentRoute])
+  const onHome = currentRoute === '/'
+
   // hover intent: open fast, close with a short grace period so crossing gaps doesn't dismiss it
   const hoverOpen = () => {
     window.clearTimeout(closeTimer.current)
@@ -100,7 +121,8 @@ export const SiteHeader: React.FC<Props> = ({ currentRoute, onOpenEnquiry }) => 
     const id = href.split('#')[1]
     if (id) window.setTimeout(() => document.getElementById(id)?.scrollIntoView(), 450)
   }
-  const active = (href: string) => (currentRoute === href || currentRoute.startsWith(`${href}/`) ? 'text-brand-blue bg-blue-50/80' : 'text-slate-700 hover:text-brand-blue hover:bg-slate-50')
+  const isActive = (href: string) => (href.startsWith('/#') ? onHome && section === href.slice(2) : currentRoute === href || currentRoute.startsWith(`${href}/`))
+  const active = (href: string) => (isActive(href) ? 'text-brand-blue bg-blue-50/80' : 'text-slate-700 hover:text-brand-blue hover:bg-slate-50')
   const phoneHref = `tel:${company.phone.replace(/\s/g, '')}`
 
   return (
@@ -136,7 +158,7 @@ export const SiteHeader: React.FC<Props> = ({ currentRoute, onOpenEnquiry }) => 
         </Link>
 
         <nav aria-label="Primary" className="ml-auto hidden items-center gap-1 lg:flex">
-          <Link href="/" className={`rounded-md px-4 py-2 text-sm font-semibold transition-colors ${currentRoute === '/' ? 'bg-blue-50/80 text-brand-blue' : 'text-slate-700 hover:bg-slate-50 hover:text-brand-blue'}`}>
+          <Link href="/" aria-current={onHome && section === 'home' ? 'location' : undefined} className={`rounded-md px-4 py-2 text-sm font-semibold transition-colors ${onHome && section === 'home' ? 'bg-blue-50/80 text-brand-blue' : 'text-slate-700 hover:bg-slate-50 hover:text-brand-blue'}`}>
             Home
           </Link>
 
@@ -146,7 +168,7 @@ export const SiteHeader: React.FC<Props> = ({ currentRoute, onOpenEnquiry }) => 
               aria-controls="mega-menu"
               aria-haspopup="true"
               onClick={() => setPinned((v) => !v)}
-              className={`flex items-center gap-1.5 rounded-md px-4 py-2 text-sm font-semibold transition-colors ${currentRoute.startsWith('/products') || mega ? 'bg-blue-50/80 text-brand-blue' : 'text-slate-700 hover:bg-slate-50 hover:text-brand-blue'}`}
+              className={`flex items-center gap-1.5 rounded-md px-4 py-2 text-sm font-semibold transition-colors ${currentRoute.startsWith('/products') || (onHome && section === 'products') || mega ? 'bg-blue-50/80 text-brand-blue' : 'text-slate-700 hover:bg-slate-50 hover:text-brand-blue'}`}
             >
               {navigation.productsLabel}
               <ChevronDown size={15} className={`transition-transform ${mega ? 'rotate-180' : ''}`} />
@@ -156,7 +178,7 @@ export const SiteHeader: React.FC<Props> = ({ currentRoute, onOpenEnquiry }) => 
           {navigation.headerLinks.map((n) => {
             const Icon = NAV_ICONS[n.href]
             return (
-              <Link key={n.href} href={n.href} className={`flex items-center gap-1.5 rounded-md px-4 py-2 text-sm font-semibold transition-colors ${active(n.href)}`}>
+              <Link key={n.href} href={n.href} aria-current={isActive(n.href) ? 'location' : undefined} className={`flex items-center gap-1.5 rounded-md px-4 py-2 text-sm font-semibold transition-colors ${active(n.href)}`}>
                 {Icon && <Icon size={16} />}
                 {n.label}
               </Link>
