@@ -118,7 +118,7 @@ export const getCompany = cache(async (): Promise<CompanyFacts> => {
   }
 })
 
-const uploadUrl = (u: any): string | undefined => (u && typeof u === 'object' && u.url ? u.url : undefined)
+const uploadUrl = (u: any): string | undefined => mediaUrl(u)
 
 export const getSettings = cache(async (): Promise<SiteSettings> => {
   const payload = await getPayloadClient()

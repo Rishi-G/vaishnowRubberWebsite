@@ -23,7 +23,8 @@ const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
 export default buildConfig({
-  serverURL: process.env.NEXT_PUBLIC_SERVER_URL || '',
+  // No serverURL on purpose: with one set, every upload URL (site and admin) gets that host and port prefixed,
+  // so images break whenever the site runs on another port or domain. Same-origin paths work everywhere.
   admin: {
     user: Users.slug,
     importMap: {
