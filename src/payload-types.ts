@@ -1033,7 +1033,7 @@ export interface Navigation {
     | {
         label: string;
         /**
-         * e.g. /company or /products?category=hydraulic
+         * e.g. /#company (a section of Home), /?category=hydraulic#products or /industries
          */
         href: string;
         id?: string | null;
@@ -1075,7 +1075,7 @@ export interface Navigation {
     | {
         label: string;
         /**
-         * e.g. /company or /products?category=hydraulic
+         * e.g. /#company (a section of Home), /?category=hydraulic#products or /industries
          */
         href: string;
         id?: string | null;
@@ -1085,7 +1085,7 @@ export interface Navigation {
     | {
         label: string;
         /**
-         * e.g. /company or /products?category=hydraulic
+         * e.g. /#company (a section of Home), /?category=hydraulic#products or /industries
          */
         href: string;
         id?: string | null;

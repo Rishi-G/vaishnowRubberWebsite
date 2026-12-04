@@ -180,7 +180,7 @@ export function RailwayHero({ hero, tabs, triggerRef }: { hero: HeroContent; tab
         <div className="container relative z-10 h-full">
           {/* intro — same copy as the hose slides, fades as the story starts */}
           <div ref={introRef} className="absolute left-6 top-4 max-w-[min(36rem,calc(100%-3rem))] lg:left-10 lg:top-8">
-            <HeroIntro hero={hero} tabs={tabs} primaryHref="/products?category=railway" primaryLabel={hero.railwayPrimaryLabel} />
+            <HeroIntro hero={hero} tabs={tabs} primaryHref="/?category=railway#products" primaryLabel={hero.railwayPrimaryLabel} />
           </div>
 
           {/* the part currently on show */}

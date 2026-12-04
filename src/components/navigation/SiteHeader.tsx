@@ -93,6 +93,13 @@ export const SiteHeader: React.FC<Props> = ({ currentRoute, onOpenEnquiry }) => 
     closeTimer.current = window.setTimeout(() => setHover(false), 180)
   }
 
+  const onDrawerLink = (e: React.MouseEvent) => {
+    const href = (e.target as HTMLElement).closest('a')?.getAttribute('href')
+    if (!href) return
+    setDrawer(false)
+    const id = href.split('#')[1]
+    if (id) window.setTimeout(() => document.getElementById(id)?.scrollIntoView(), 450)
+  }
   const active = (href: string) => (currentRoute === href || currentRoute.startsWith(`${href}/`) ? 'text-brand-blue bg-blue-50/80' : 'text-slate-700 hover:text-brand-blue hover:bg-slate-50')
   const phoneHref = `tel:${company.phone.replace(/\s/g, '')}`
 
@@ -194,7 +201,7 @@ export const SiteHeader: React.FC<Props> = ({ currentRoute, onOpenEnquiry }) => 
                       </li>
                     ))}
                     <li>
-                      <Link href={`/products?category=${c.categories[0]}`} onClick={closeMega} className="block px-1.5 py-1 font-bold text-brand-blue">
+                      <Link href={`/?category=${c.categories[0]}#products`} onClick={closeMega} className="block px-1.5 py-1 font-bold text-brand-blue">
                         All {c.title.toLowerCase()} →
                       </Link>
                     </li>
@@ -208,7 +215,7 @@ export const SiteHeader: React.FC<Props> = ({ currentRoute, onOpenEnquiry }) => 
                   <p className="mt-1 text-xs text-slate-600">{navigation.catalogueCard.text}</p>
                 </div>
                 <div className="mt-4 space-y-2 border-t border-slate-200 pt-3">
-                  <Link href="/products" className="block rounded border border-slate-300 bg-white px-3 py-2 text-center text-xs font-semibold text-slate-800 hover:border-brand-blue">
+                  <Link href="/#products" className="block rounded border border-slate-300 bg-white px-3 py-2 text-center text-xs font-semibold text-slate-800 hover:border-brand-blue">
                     {navigation.catalogueCard.browseLabel}
                   </Link>
                   <a href={navigation.catalogueUrl} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-1.5 rounded bg-brand-blue px-3 py-2 text-xs font-semibold text-white hover:bg-brand-hover">
@@ -240,7 +247,9 @@ export const SiteHeader: React.FC<Props> = ({ currentRoute, onOpenEnquiry }) => 
                 <X size={24} />
               </button>
             </div>
-            <nav className="flex-1 px-5 py-4" aria-label="Mobile">
+            {/* a link to a section of Home does not change the route: close the drawer on any link click, then scroll once
+                the drawer has released the page scroll lock */}
+            <nav className="flex-1 px-5 py-4" aria-label="Mobile" onClick={onDrawerLink}>
               <Link href="/" className="block border-b border-slate-100 py-3 text-lg font-bold text-slate-900">Home</Link>
               {columns.map((c) => (
                 <div key={c.title} className="border-b border-slate-100">

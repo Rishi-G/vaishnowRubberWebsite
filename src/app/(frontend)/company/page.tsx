@@ -1,10 +1,6 @@
-import type { Metadata } from 'next'
-import { pageMetadata } from '@/lib/seo'
-import { getPage } from '@/lib/cms'
-import { CompanyView } from '@/components/site/Views'
+import { redirect } from 'next/navigation'
 
-export const generateMetadata = (): Promise<Metadata> => pageMetadata('company', '/company')
-
-export default async function Page() {
-  return <CompanyView content={await getPage('company')} />
+/** The company profile is now the #company section of Home; this keeps old links and bookmarks working. */
+export default function Page() {
+  redirect('/#company')
 }

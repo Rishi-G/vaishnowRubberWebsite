@@ -52,7 +52,7 @@ export const IndustriesPage: React.FC<Props> = ({ content: c }) => {
                     </li>
                   ))}
                 </ul>
-                <Link href={`/products?category=${s.category}`} className="mt-6 inline-flex items-center gap-1.5 font-bold text-brand-blue hover:text-brand-hover">
+                <Link href={`/?category=${s.category}#products`} className="mt-6 inline-flex items-center gap-1.5 font-bold text-brand-blue hover:text-brand-hover">
                   See all {s.title.toLowerCase()} products <ArrowRight size={16} />
                 </Link>
               </div>

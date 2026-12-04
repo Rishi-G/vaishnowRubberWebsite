@@ -1,10 +1,6 @@
-import type { Metadata } from 'next'
-import { pageMetadata } from '@/lib/seo'
-import { getPage } from '@/lib/cms'
-import { ProductsView } from '@/components/site/Views'
+import { redirect } from 'next/navigation'
 
-export const generateMetadata = (): Promise<Metadata> => pageMetadata('products', '/products')
-
-export default async function Page() {
-  return <ProductsView content={await getPage('products')} />
+/** The product list is now the #products section of Home; this keeps old links and bookmarks working. */
+export default function Page() {
+  redirect('/#products')
 }

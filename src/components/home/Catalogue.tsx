@@ -1,24 +1,24 @@
 'use client'
 
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { Suspense, useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { Download, LayoutGrid, List, Search } from 'lucide-react'
-import type { PageRoute, ProductCategory } from '@/types'
+import type { ProductCategory } from '@/types'
 import { useSiteData } from '@/lib/site-context'
-import { PageHead } from '@/components/site/PageHead'
 import { fill } from '@/lib/content'
 import type { PageContent } from '@/seed/pages'
 
-interface Props {
-  content: PageContent<'products'>
-  onNavigate?: (route: PageRoute) => void
-  onOpenEnquiry: (productId?: string) => void
-}
-
-export const ProductsPage: React.FC<Props> = ({ content: c }) => {
-  const { products, categories } = useSiteData()
+/**
+ * The full product list (family tabs, search, block/list view) as a Home section, anchor #products.
+ * Deep link to a family: /?category=hydraulic#products (footer, menus, home sections).
+ * Text comes from the Products page global (Pages → Products page in the admin).
+ */
+function CatalogueInner({ c }: { c: PageContent<'products'> }) {
+  const { products, categories, navigation } = useSiteData()
+  const router = useRouter()
+  const params = useSearchParams()
   const tabs: { key: ProductCategory | 'all'; label: string }[] = [{ key: 'all', label: c.allLabel }, ...categories.map((k) => ({ key: k.slug, label: k.tabLabel }))]
-  const [cat, setCat] = useState<ProductCategory | 'all'>('all')
   const [q, setQ] = useState('')
   // block view (3 per row on desktop) is the default; the visitor's choice is remembered
   const [view, setView] = useState<'grid' | 'list'>('grid')
@@ -38,16 +38,10 @@ export const ProductsPage: React.FC<Props> = ({ content: c }) => {
     }
   }
 
-  // deep links from the home page and menus: /products?category=railway
-  useEffect(() => {
-    const q0 = new URLSearchParams(window.location.search).get('category')
-    if (q0 && categories.some((k) => k.slug === q0)) setCat(q0)
-  }, [categories])
-
-  const pick = (k: ProductCategory | 'all') => {
-    setCat(k)
-    window.history.replaceState(null, '', k === 'all' ? '/products' : `/products?category=${k}`)
-  }
+  // the selected family lives in the URL (?category=), so menu, footer and tab clicks all drive it the same way
+  const wanted = params.get('category')
+  const cat: ProductCategory | 'all' = wanted && categories.some((k) => k.slug === wanted) ? wanted : 'all'
+  const pick = (k: ProductCategory | 'all') => router.replace(k === 'all' ? '/#products' : `/?category=${k}#products`, { scroll: false })
 
   const list = useMemo(() => {
     const needle = q.trim().toLowerCase()
@@ -62,15 +56,14 @@ export const ProductsPage: React.FC<Props> = ({ content: c }) => {
   const count = (k: ProductCategory | 'all') => (k === 'all' ? products.length : products.filter((p) => p.category === k).length)
 
   return (
-    <div className="bg-white">
-      <PageHead
-        crumbs={[{ label: 'Home', href: '/' }, { label: 'Products' }]}
-        eyebrow={c.hero.eyebrow}
-        title={c.hero.title}
-        lede={c.hero.lede}
-      />
+    <section id="products" aria-label="All products" className="scroll-mt-28 border-t border-slate-200 bg-white">
+      <div className="container pb-6 pt-14 lg:pt-20">
+        <span className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-brand-blue">{c.hero.eyebrow}</span>
+        <h2 className="mt-3 max-w-3xl text-3xl font-extrabold leading-tight tracking-tight text-slate-950 sm:text-4xl">{c.hero.title}</h2>
+        {c.hero.lede && <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600">{c.hero.lede}</p>}
+      </div>
 
-      <div className="sticky top-[106px] z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
+      <div className="sticky top-[106px] z-30 border-y border-slate-200 bg-white/95 backdrop-blur">
         <div className="container flex flex-col gap-3 py-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="-mx-1 flex gap-1 overflow-x-auto px-1 pb-1 lg:pb-0" role="tablist" aria-label="Product family">
             {tabs.map((t) => (
@@ -136,45 +129,54 @@ export const ProductsPage: React.FC<Props> = ({ content: c }) => {
             ))}
           </ul>
         ) : (
-        <ul className="divide-y divide-slate-200 border-y border-slate-200">
-          {list.length === 0 && <li className="py-10 text-sm text-slate-500">{fill(c.noMatch, { q })}</li>}
-          {list.map((p) => (
-            <li key={p.id} className="grid items-center gap-4 py-4 sm:grid-cols-[6rem_1fr_auto] lg:grid-cols-[6rem_1fr_14rem_auto]">
-              <Link href={`/products/${p.id}`} className="hidden aspect-[4/3] overflow-hidden rounded-sm bg-slate-100 sm:block" aria-hidden tabIndex={-1}>
-                {p.image ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={p.image} alt="" loading="lazy" className="h-full w-full object-cover" />
-                ) : (
-                  <span className="grid h-full place-items-center bg-slate-900 font-mono text-[10px] uppercase tracking-wider text-slate-400">Railway</span>
-                )}
-              </Link>
-              <div className="min-w-0">
-                <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">{p.categoryLabel}</p>
-                <Link href={`/products/${p.id}`} className="text-base font-bold text-slate-900 hover:text-brand-blue">{p.name}</Link>
-                <p className="mt-0.5 text-sm text-slate-600">{p.tagline}</p>
-                <p className="mt-0.5 truncate font-mono text-[11px] text-slate-500">{p.standard}</p>
-              </div>
-              <div className="font-mono text-xs text-slate-600 lg:text-right">
-                {p.kind === 'hose' ? (
-                  <>
-                    <p className="text-sm font-bold text-slate-900">up to {p.maxPressureBar} bar</p>
-                    <p>{p.sizeRange?.split(' (')[0]}</p>
-                  </>
-                ) : (
-                  <p>Specification on request</p>
-                )}
-              </div>
-              <div className="flex gap-2">
-                <Link href={`/products/${p.id}`} className="btn btn-primary btn-sm">Details</Link>
-              </div>
-            </li>
-          ))}
-        </ul>
+          <ul className="divide-y divide-slate-200 border-y border-slate-200">
+            {list.length === 0 && <li className="py-10 text-sm text-slate-500">{fill(c.noMatch, { q })}</li>}
+            {list.map((p) => (
+              <li key={p.id} className="grid items-center gap-4 py-4 sm:grid-cols-[6rem_1fr_auto] lg:grid-cols-[6rem_1fr_14rem_auto]">
+                <Link href={`/products/${p.id}`} className="hidden aspect-[4/3] overflow-hidden rounded-sm bg-slate-100 sm:block" aria-hidden tabIndex={-1}>
+                  {p.image ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={p.image} alt="" loading="lazy" className="h-full w-full object-cover" />
+                  ) : (
+                    <span className="grid h-full place-items-center bg-slate-900 font-mono text-[10px] uppercase tracking-wider text-slate-400">Railway</span>
+                  )}
+                </Link>
+                <div className="min-w-0">
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">{p.categoryLabel}</p>
+                  <Link href={`/products/${p.id}`} className="text-base font-bold text-slate-900 hover:text-brand-blue">{p.name}</Link>
+                  <p className="mt-0.5 text-sm text-slate-600">{p.tagline}</p>
+                  <p className="mt-0.5 truncate font-mono text-[11px] text-slate-500">{p.standard}</p>
+                </div>
+                <div className="font-mono text-xs text-slate-600 lg:text-right">
+                  {p.kind === 'hose' ? (
+                    <>
+                      <p className="text-sm font-bold text-slate-900">up to {p.maxPressureBar} bar</p>
+                      <p>{p.sizeRange?.split(' (')[0]}</p>
+                    </>
+                  ) : (
+                    <p>Specification on request</p>
+                  )}
+                </div>
+                <div className="flex gap-2">
+                  <Link href={`/products/${p.id}`} className="btn btn-primary btn-sm">Details</Link>
+                </div>
+              </li>
+            ))}
+          </ul>
         )}
-        <a href="/documents/vextra-hose-catalogue.pdf" target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-brand-blue hover:text-brand-hover">
+        <a href={navigation.catalogueUrl} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-brand-blue hover:text-brand-hover">
           <Download size={15} /> Download the full VEXTRA hose catalogue (PDF)
         </a>
       </div>
-    </div>
+    </section>
+  )
+}
+
+/** useSearchParams needs a Suspense boundary for the static (GitHub Pages) build. */
+export function Catalogue({ c }: { c: PageContent<'products'> }) {
+  return (
+    <Suspense fallback={<section id="products" className="scroll-mt-28 min-h-[40rem] border-t border-slate-200 bg-white" aria-hidden="true" />}>
+      <CatalogueInner c={c} />
+    </Suspense>
   )
 }

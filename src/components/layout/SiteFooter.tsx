@@ -55,7 +55,7 @@ export const SiteFooter: React.FC<Props> = ({ onOpenEnquiry }) => {
               {navigation.footerProductLinks.map((l) => (
                 <li key={l.href}><Link href={l.href} className="hover:text-brand-accent">{l.label}</Link></li>
               ))}
-              <li><Link href="/products" className="font-semibold text-white hover:text-brand-accent">All products →</Link></li>
+              <li><Link href="/#products" className="font-semibold text-white hover:text-brand-accent">All products →</Link></li>
             </ul>
           </div>
 

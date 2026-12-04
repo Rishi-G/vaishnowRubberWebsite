@@ -30,7 +30,7 @@ const imageFields = (): Field[] => [
   },
 ]
 
-export const CompanyPageGlobal = pageGlobal('page-company', 'Company page', '/company', [
+export const CompanyPageGlobal = pageGlobal('page-company', 'Company page', '/', [
   group('hero', 'Page header', [
     text('title', 'Heading', 120),
     textarea('lede', 'Intro line', 300),
@@ -237,7 +237,7 @@ export const HomePageGlobal = pageGlobal('page-home', 'Home page', '/', [
   },
 ])
 
-export const ProductsPageGlobal = pageGlobal('page-products', 'Products page', '/products', [
+export const ProductsPageGlobal = pageGlobal('page-products', 'Products page', '/', [
   group('hero', 'Page header', [text('eyebrow', 'Small label', 40), text('title', 'Heading', 120), textarea('lede', 'Intro line', 300)]),
   text('allLabel', '"All" tab label', 30),
   text('searchPlaceholder', 'Search box placeholder', 80),

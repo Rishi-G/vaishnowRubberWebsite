@@ -2511,7 +2511,7 @@
     "headerLinks": [
       {
         "label": "Company",
-        "href": "/company"
+        "href": "/#company"
       },
       {
         "label": "Industries",
@@ -2574,25 +2574,25 @@
     "footerProductLinks": [
       {
         "label": "Railway components",
-        "href": "/products?category=railway"
+        "href": "/?category=railway#products"
       },
       {
         "label": "Hydraulic hoses",
-        "href": "/products?category=hydraulic"
+        "href": "/?category=hydraulic#products"
       },
       {
         "label": "Industrial hoses",
-        "href": "/products?category=industrial"
+        "href": "/?category=industrial#products"
       },
       {
         "label": "Automotive hoses",
-        "href": "/products?category=automotive"
+        "href": "/?category=automotive#products"
       }
     ],
     "footerCompanyLinks": [
       {
         "label": "Company",
-        "href": "/company"
+        "href": "/#company"
       },
       {
         "label": "Industries",
@@ -2802,7 +2802,7 @@
     "company": {
       "hero": {
         "title": "Vaishno Rubber Industries Pvt. Ltd.",
-        "lede": "Maker of VEXTRA hoses and railway rubber components, at a works in Moradabad, Uttar Pradesh.",
+        "lede": "Manufacturer of VEXTRA hoses and railway rubber components, at a works in Moradabad, Uttar Pradesh.",
         "mode": "image",
         "image": {
           "src": "/assets/company/hero-banner.webp",
