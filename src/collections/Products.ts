@@ -137,9 +137,9 @@ export const Products: CollectionConfig = {
         },
         {
           name: 'gallery',
-          label: 'Gallery images (up to 6)',
+          label: 'Gallery images (up to 12)',
           type: 'array',
-          maxRows: 6,
+          maxRows: 12,
           admin: { condition: (d) => Boolean(d?.showGallery) },
           fields: [
             { name: 'image', type: 'upload', relationTo: 'media' },

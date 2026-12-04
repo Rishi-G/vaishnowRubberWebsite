@@ -589,6 +589,27 @@ const photos = (id: string, base: string, n: number, alt: string, patch: Partial
 photos('elastomeric-pads-design-b', 'em-pad', 4, 'Elastomeric pad (Design-B)')
 photos('inter-car-gangway-mounting', 'vestibule', 5, 'Rubber vestibule for passenger coaches')
 
+/** FIAT bogie items: one client photograph per part (captions carry the part and its PL number), then the steel forgings. */
+const FIAT_PHOTOS: [string, string][] = [
+  ['Axle box pivot bush — PL No. 33500060', 'fiat-1'],
+  ['Traction lever — PL No. 33500010', 'fiat-2'],
+  ['Lateral bump stop — PL No. 33500046', 'fiat-3'],
+  ['Longitudinal bump stop — PL No. 33503795', 'fiat-4'],
+  ['Primary bump stop — PL No. 33503813', 'fiat-5'],
+  ['Ball joint roll link — PL No. 33500022', 'fiat-6'],
+  ['Traction centre elastic joint — PL No. 33500034', 'fiat-7'],
+  ['Primary suspension — PL No. 33503801', 'fiat-8'],
+  ['Steel forgings for the FIAT bogie items', 'fiat-9'],
+]
+const fiat = PRODUCTS.find((x) => x.id === 'elastomer-metal-bonded-fiat-bogie')
+if (fiat)
+  Object.assign(fiat, {
+    show3d: true,
+    showGallery: true,
+    image: '/assets/products/fiat-1.jpg',
+    gallery: FIAT_PHOTOS.map(([caption, file]) => ({ url: `/assets/products/${file}.jpg`, kind: 'product' as const, caption })),
+  })
+
 /* ───────────── product categories ───────────── */
 
 export const CATEGORIES = [

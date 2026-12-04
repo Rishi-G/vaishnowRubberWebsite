@@ -128,10 +128,57 @@
         "Railway bogies"
       ],
       "recommendedFluids": [],
+      "image": "/assets/products/fiat-1.jpg",
       "isHero": false,
       "show3d": true,
-      "showGallery": false,
-      "gallery": [],
+      "showGallery": true,
+      "gallery": [
+        {
+          "url": "/assets/products/fiat-1.jpg",
+          "kind": "product",
+          "caption": "Axle box pivot bush — PL No. 33500060"
+        },
+        {
+          "url": "/assets/products/fiat-2.jpg",
+          "kind": "product",
+          "caption": "Traction lever — PL No. 33500010"
+        },
+        {
+          "url": "/assets/products/fiat-3.jpg",
+          "kind": "product",
+          "caption": "Lateral bump stop — PL No. 33500046"
+        },
+        {
+          "url": "/assets/products/fiat-4.jpg",
+          "kind": "product",
+          "caption": "Longitudinal bump stop — PL No. 33503795"
+        },
+        {
+          "url": "/assets/products/fiat-5.jpg",
+          "kind": "product",
+          "caption": "Primary bump stop — PL No. 33503813"
+        },
+        {
+          "url": "/assets/products/fiat-6.jpg",
+          "kind": "product",
+          "caption": "Ball joint roll link — PL No. 33500022"
+        },
+        {
+          "url": "/assets/products/fiat-7.jpg",
+          "kind": "product",
+          "caption": "Traction centre elastic joint — PL No. 33500034"
+        },
+        {
+          "url": "/assets/products/fiat-8.jpg",
+          "kind": "product",
+          "caption": "Primary suspension — PL No. 33503801"
+        },
+        {
+          "url": "/assets/products/fiat-9.jpg",
+          "kind": "product",
+          "caption": "Steel forgings for the FIAT bogie items"
+        }
+      ],
       "variants": [],
       "specs": []
     },
