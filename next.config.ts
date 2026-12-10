@@ -18,6 +18,9 @@ const nextConfig: NextConfig = {
   }),
   // Next 16 writes AGENTS.md/CLAUDE.md into the project by default — not wanted here
   agentRules: false,
+  // Dev server only: let a Cloudflare quick tunnel (cloudflared tunnel --url http://localhost:3100) load the dev
+  // scripts, so the site and the admin can be shown through a https://<random>.trycloudflare.com link.
+  allowedDevOrigins: ['*.trycloudflare.com'],
   images: {
     ...(isStaticExport && { unoptimized: true }),
     localPatterns: [

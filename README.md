@@ -58,7 +58,7 @@ GitHub Pages cannot run the CMS: `/admin`, logins, saving and uploads need a Nod
 
 | Option | What you get | Trade-offs |
 |---|---|---|
-| Cloudflare quick tunnel | A public HTTPS link to the dev server on your own Mac, no account: `brew install cloudflared`, then `cloudflared tunnel --url http://localhost:3100` → `https://<random>.trycloudflare.com/admin` | Works only while the Mac and `npm run dev` are running. Best for a live call. |
+| Cloudflare quick tunnel | A public HTTPS link to the dev server on your own Mac, no account: `brew install cloudflared`, then `cloudflared tunnel --url http://localhost:3100` → `https://<random>.trycloudflare.com/admin` | Works only while the Mac and `npm run dev` are running. Best for a live call. `next.config.ts` allows `*.trycloudflare.com` in `allowedDevOrigins`, which the dev server needs to serve its scripts through the link. |
 | Render (free web service) | A permanent link (`https://<name>.onrender.com/admin`), redeployed on every push to GitHub | Sleeps after 15 min idle (~1 min to wake: open it before the meeting). Edits and uploads are lost on restart or redeploy; it comes back to the committed `vaishno.db`, which suits a demo. Commit the `media/` uploads (git-ignored today) so the demo has its images. |
 | GitHub Codespaces | The project running in the cloud from the repo, port made public to share | Limited free hours per month, the link changes, it stops when idle. |
 
