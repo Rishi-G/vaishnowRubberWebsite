@@ -28,6 +28,9 @@ export default buildConfig({
   // so images break whenever the site runs on another port or domain. Same-origin paths work everywhere.
   admin: {
     user: Users.slug,
+    // Browser extensions (LanguageTool, Grammarly, password managers) add attributes to <html> before React loads,
+    // which made the admin show a hydration-mismatch error. This ignores differences on the <html> tag only.
+    suppressHydrationWarning: true,
     importMap: {
       baseDir: path.resolve(dirname),
     },
