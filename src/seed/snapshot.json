@@ -2668,7 +2668,16 @@
       "hero": {
         "eyebrow": "Product range",
         "title": "Railway components and VEXTRA hoses.",
-        "lede": "Search by name, standard or product code. Hose data sheets list every size with working and burst pressure."
+        "lede": "Search by name, standard or product code. Hose data sheets list every size with working and burst pressure.",
+        "mode": "default",
+        "image": {
+          "src": "",
+          "alt": "",
+          "caption": ""
+        },
+        "collage": [],
+        "slides": [],
+        "slideSeconds": 6
       },
       "allLabel": "All",
       "searchPlaceholder": "Search name, standard or code",
@@ -2810,7 +2819,16 @@
     "contact": {
       "hero": {
         "title": "Talk to the Moradabad works.",
-        "lede": "Send a requirement, specification or drawing for a quotation, or ask about export and technology partnerships."
+        "lede": "Send a requirement, specification or drawing for a quotation, or ask about export and technology partnerships.",
+        "mode": "default",
+        "image": {
+          "src": "",
+          "alt": "",
+          "caption": ""
+        },
+        "collage": [],
+        "slides": [],
+        "slideSeconds": 6
       },
       "infoBox": {
         "title": "Have a product and size in mind?",
@@ -2889,7 +2907,7 @@
         "paragraph1": "Vaishno Rubber Industries Pvt. Ltd. was incorporated on {incorporated} by {founders}. {profile}",
         "paragraph2": "The production unit in Moradabad (U.P.) is spread over {landArea}. The company also runs a laboratory (R&D) that tests the quality of each batch of rubber it makes.",
         "photo": {
-          "src": "/api/media/file/vestibule%20(1).jpg",
+          "src": "/assets/uploads/vestibule%20(1).jpg",
           "alt": "The works floor at Moradabad, with moulded parts stacked in the background",
           "caption": "On the works floor at Moradabad."
         }
@@ -2910,13 +2928,13 @@
         "items": [
           {
             "category": "factory",
-            "src": "/api/media/file/factory-hall-technical-dept.webp",
+            "src": "/assets/uploads/factory-hall-technical-dept.webp",
             "alt": "Factory hall at Moradabad with the technical department laboratory block and the general process flow chart",
             "caption": "The works floor and the technical department block."
           },
           {
             "category": "factory",
-            "src": "/api/media/file/factory-lab-qa-block.webp",
+            "src": "/assets/uploads/factory-lab-qa-block.webp",
             "alt": "Technical department laboratory and quality assurance block seen from the shop floor",
             "caption": "Laboratory and QA block on the shop floor."
           },
@@ -2946,61 +2964,61 @@
           },
           {
             "category": "departments",
-            "src": "/api/media/file/dept-testing-laboratory.webp",
+            "src": "/assets/uploads/dept-testing-laboratory.webp",
             "alt": "Testing laboratory with the flame, smoke and toxicity test machines",
             "caption": "The testing laboratory."
           },
           {
             "category": "lab",
-            "src": "/api/media/file/lab-oxygen-index-toxicity.webp",
+            "src": "/assets/uploads/lab-oxygen-index-toxicity.webp",
             "alt": "Technician at the oxygen index apparatus and toxicity tester",
             "caption": "Oxygen index and toxicity testing."
           },
           {
             "category": "lab",
-            "src": "/api/media/file/lab-height-gauge.webp",
+            "src": "/assets/uploads/lab-height-gauge.webp",
             "alt": "Digital height gauge reading on the granite surface table",
             "caption": "Dimensional checks with a digital height gauge."
           },
           {
             "category": "lab",
-            "src": "/api/media/file/lab-cold-chamber-hoses.webp",
+            "src": "/assets/uploads/lab-cold-chamber-hoses.webp",
             "alt": "Hose assemblies fitted inside the low-temperature test chamber",
             "caption": "Hose assemblies under test in the cold chamber."
           },
           {
             "category": "machines",
-            "src": "/api/media/file/machine-din-abrasion-tester.webp",
+            "src": "/assets/uploads/machine-din-abrasion-tester.webp",
             "alt": "DIN abrasion tester with its abrasive drum",
             "caption": "DIN abrasion tester."
           },
           {
             "category": "machines",
-            "src": "/api/media/file/machine-mooney-viscometer.webp",
+            "src": "/assets/uploads/machine-mooney-viscometer.webp",
             "alt": "Mooney viscometer with a rubber sample between the dies",
             "caption": "Mooney viscometer for rubber compound."
           },
           {
             "category": "machines",
-            "src": "/api/media/file/machine-fatigue-test-rig.webp",
+            "src": "/assets/uploads/machine-fatigue-test-rig.webp",
             "alt": "Fatigue test rig with its control panel and data-logging computer",
             "caption": "Fatigue test rig and control panel."
           },
           {
             "category": "people",
-            "src": "/api/media/file/people-surface-table-inspection.webp",
+            "src": "/assets/uploads/people-surface-table-inspection.webp",
             "alt": "Inspector measuring a part on the granite surface table",
             "caption": "Dimensional inspection on the surface table."
           },
           {
             "category": "people",
-            "src": "/api/media/file/people-cold-chamber-test.webp",
+            "src": "/assets/uploads/people-cold-chamber-test.webp",
             "alt": "Technician checking a hose in the cold chamber",
             "caption": "Cold-chamber flexibility test."
           },
           {
             "category": "departments",
-            "src": "/api/media/file/dept-fatigue-testing-lab.webp",
+            "src": "/assets/uploads/dept-fatigue-testing-lab.webp",
             "alt": "Entrance to the fatigue testing lab with the test rig visible inside",
             "caption": "Fatigue testing lab."
           }
@@ -3018,11 +3036,24 @@
       "hero": {
         "title": "Where VEXTRA products work.",
         "lede": "The sectors we supply today, and the products we make for each.",
+        "mode": "slider",
         "image": {
           "src": "/assets/industries/hero-banner.webp",
           "alt": "Hydraulic hoses with steel fittings in front of the Vaishno Rubber works at dusk, with earthmoving machines behind",
           "caption": ""
-        }
+        },
+        "collage": [],
+        "slides": [
+          {
+            "src": "/assets/uploads/hose-fittings.jpg",
+            "alt": ""
+          },
+          {
+            "src": "/assets/uploads/vestibule-5.jpg",
+            "alt": ""
+          }
+        ],
+        "slideSeconds": 6
       },
       "sectors": [
         {
@@ -3057,7 +3088,16 @@
     "resources": {
       "hero": {
         "title": "Catalogue, certificate and hose guidance.",
-        "lede": "Downloads, installation guidance and two calculators taken from the VEXTRA catalogue."
+        "lede": "Downloads, installation guidance and two calculators taken from the VEXTRA catalogue.",
+        "mode": "default",
+        "image": {
+          "src": "",
+          "alt": "",
+          "caption": ""
+        },
+        "collage": [],
+        "slides": [],
+        "slideSeconds": 6
       },
       "downloads": {
         "heading": "Downloads",
@@ -3140,7 +3180,16 @@
     "career": {
       "hero": {
         "title": "Build your career with VEXTRA.",
-        "lede": "Join the team that makes hydraulic, industrial and railway rubber products at our Moradabad works. Send your details and resume below."
+        "lede": "Join the team that makes hydraulic, industrial and railway rubber products at our Moradabad works. Send your details and resume below.",
+        "mode": "default",
+        "image": {
+          "src": "",
+          "alt": "",
+          "caption": ""
+        },
+        "collage": [],
+        "slides": [],
+        "slideSeconds": 6
       },
       "stats": [
         {
