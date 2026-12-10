@@ -138,7 +138,7 @@ export function HoseFamilies({ c }: { c: Home['hoses'] }) {
                       </li>
                     ))}
                   </ul>
-                  <Link href={`/?category=${f.categories[0]}#products`} className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-brand-blue hover:text-brand-hover">
+                  <Link href={`/products?category=${f.categories[0]}`} className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-brand-blue hover:text-brand-hover">
                     View {f.title.toLowerCase()} <ArrowRight size={14} />
                   </Link>
                 </div>

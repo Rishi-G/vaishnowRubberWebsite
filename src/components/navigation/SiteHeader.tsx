@@ -83,16 +83,16 @@ export const SiteHeader: React.FC<Props> = ({ currentRoute, onOpenEnquiry }) => 
     }
   }, [drawer])
 
-  // Home is one long page: while it is on screen, highlight the menu item of the section being read.
-  // A section counts as current once its top has passed just under the header.
-  const [section, setSection] = useState<'home' | 'products' | 'company'>('home')
+  // Home is one long page: if the menu links to a section of it (e.g. /#company), highlight that item while the
+  // section is being read. A section counts as current once its top has passed just under the header.
+  const [section, setSection] = useState<'home' | 'company'>('home')
   useEffect(() => {
     if (currentRoute !== '/') return
     // two measurements per scroll event; setState with an unchanged value does not re-render
     const update = () => {
       const line = (headerRef.current?.getBoundingClientRect().height ?? 106) + 80
       const passed = (id: string) => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= line
-      setSection(passed('company') ? 'company' : passed('products') ? 'products' : 'home')
+      setSection(passed('company') ? 'company' : 'home')
     }
     update()
     window.addEventListener('scroll', update, { passive: true })
@@ -168,7 +168,7 @@ export const SiteHeader: React.FC<Props> = ({ currentRoute, onOpenEnquiry }) => 
               aria-controls="mega-menu"
               aria-haspopup="true"
               onClick={() => setPinned((v) => !v)}
-              className={`flex items-center gap-1.5 rounded-md px-4 py-2 text-sm font-semibold transition-colors ${currentRoute.startsWith('/products') || (onHome && section === 'products') || mega ? 'bg-blue-50/80 text-brand-blue' : 'text-slate-700 hover:bg-slate-50 hover:text-brand-blue'}`}
+              className={`flex items-center gap-1.5 rounded-md px-4 py-2 text-sm font-semibold transition-colors ${currentRoute.startsWith('/products') || mega ? 'bg-blue-50/80 text-brand-blue' : 'text-slate-700 hover:bg-slate-50 hover:text-brand-blue'}`}
             >
               {navigation.productsLabel}
               <ChevronDown size={15} className={`transition-transform ${mega ? 'rotate-180' : ''}`} />
@@ -223,7 +223,7 @@ export const SiteHeader: React.FC<Props> = ({ currentRoute, onOpenEnquiry }) => 
                       </li>
                     ))}
                     <li>
-                      <Link href={`/?category=${c.categories[0]}#products`} onClick={closeMega} className="block px-1.5 py-1 font-bold text-brand-blue">
+                      <Link href={`/products?category=${c.categories[0]}`} onClick={closeMega} className="block px-1.5 py-1 font-bold text-brand-blue">
                         All {c.title.toLowerCase()} →
                       </Link>
                     </li>
@@ -237,7 +237,7 @@ export const SiteHeader: React.FC<Props> = ({ currentRoute, onOpenEnquiry }) => 
                   <p className="mt-1 text-xs text-slate-600">{navigation.catalogueCard.text}</p>
                 </div>
                 <div className="mt-4 space-y-2 border-t border-slate-200 pt-3">
-                  <Link href="/#products" className="block rounded border border-slate-300 bg-white px-3 py-2 text-center text-xs font-semibold text-slate-800 hover:border-brand-blue">
+                  <Link href="/products" className="block rounded border border-slate-300 bg-white px-3 py-2 text-center text-xs font-semibold text-slate-800 hover:border-brand-blue">
                     {navigation.catalogueCard.browseLabel}
                   </Link>
                   <a href={navigation.catalogueUrl} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-1.5 rounded bg-brand-blue px-3 py-2 text-xs font-semibold text-white hover:bg-brand-hover">

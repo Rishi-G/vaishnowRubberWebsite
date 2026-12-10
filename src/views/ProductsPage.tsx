@@ -7,11 +7,12 @@ import { Download, LayoutGrid, List, Search } from 'lucide-react'
 import type { ProductCategory } from '@/types'
 import { useSiteData } from '@/lib/site-context'
 import { fill } from '@/lib/content'
+import { PageHero } from '@/components/site/HeroBanner'
 import type { PageContent } from '@/seed/pages'
 
 /**
- * The full product list (family tabs, search, block/list view) as a Home section, anchor #products.
- * Deep link to a family: /?category=hydraulic#products (footer, menus, home sections).
+ * The products page: page header, then the full product list (family tabs, search, block/list view).
+ * Deep link to a family: /products?category=hydraulic (footer, menus, home sections).
  * Text comes from the Products page global (Pages → Products page in the admin).
  */
 function CatalogueInner({ c }: { c: PageContent<'products'> }) {
@@ -41,7 +42,7 @@ function CatalogueInner({ c }: { c: PageContent<'products'> }) {
   // the selected family lives in the URL (?category=), so menu, footer and tab clicks all drive it the same way
   const wanted = params.get('category')
   const cat: ProductCategory | 'all' = wanted && categories.some((k) => k.slug === wanted) ? wanted : 'all'
-  const pick = (k: ProductCategory | 'all') => router.replace(k === 'all' ? '/#products' : `/?category=${k}#products`, { scroll: false })
+  const pick = (k: ProductCategory | 'all') => router.replace(k === 'all' ? '/products' : `/products?category=${k}`, { scroll: false })
 
   const list = useMemo(() => {
     const needle = q.trim().toLowerCase()
@@ -56,14 +57,10 @@ function CatalogueInner({ c }: { c: PageContent<'products'> }) {
   const count = (k: ProductCategory | 'all') => (k === 'all' ? products.length : products.filter((p) => p.category === k).length)
 
   return (
-    <section id="products" aria-label="All products" className="scroll-mt-28 border-t border-slate-200 bg-white">
-      <div className="container pb-6 pt-14 lg:pt-20">
-        <span className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-brand-blue">{c.hero.eyebrow}</span>
-        <h2 className="mt-3 max-w-3xl text-3xl font-extrabold leading-tight tracking-tight text-slate-950 sm:text-4xl">{c.hero.title}</h2>
-        {c.hero.lede && <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600">{c.hero.lede}</p>}
-      </div>
+    <div className="bg-white">
+      <PageHero crumbs={[{ label: 'Home', href: '/' }, { label: 'Products' }]} hero={c.hero} />
 
-      <div className="sticky top-[106px] z-30 border-y border-slate-200 bg-white/95 backdrop-blur">
+      <div className="sticky top-[106px] z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
         <div className="container flex flex-col gap-3 py-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="-mx-1 flex gap-1 overflow-x-auto px-1 pb-1 lg:pb-0" role="tablist" aria-label="Product family">
             {tabs.map((t) => (
@@ -168,15 +165,15 @@ function CatalogueInner({ c }: { c: PageContent<'products'> }) {
           <Download size={15} /> Download the full VEXTRA hose catalogue (PDF)
         </a>
       </div>
-    </section>
+    </div>
   )
 }
 
 /** useSearchParams needs a Suspense boundary for the static (GitHub Pages) build. */
-export function Catalogue({ c }: { c: PageContent<'products'> }) {
+export function ProductsPage({ content }: { content: PageContent<'products'> }) {
   return (
-    <Suspense fallback={<section id="products" className="scroll-mt-28 min-h-[40rem] border-t border-slate-200 bg-white" aria-hidden="true" />}>
-      <CatalogueInner c={c} />
+    <Suspense fallback={<div className="min-h-[40rem] bg-white" aria-hidden="true" />}>
+      <CatalogueInner c={content} />
     </Suspense>
   )
 }

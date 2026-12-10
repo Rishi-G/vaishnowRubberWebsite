@@ -61,3 +61,7 @@ export const getPage = cache(async <K extends PageSlug>(slug: K): Promise<PageCo
 export const getCategories = cache(async (): Promise<Category[]> => snap.categories)
 
 export const getTheme = cache(async (): Promise<Theme> => snap.theme)
+
+// Editor-made pages (the Pages collection) need the CMS, so the static GitHub Pages build has none.
+export const getCmsPage = cache(async (_slug: string): Promise<import('@/payload-types').Page | null> => null)
+export const getCmsPagePaths = cache(async (): Promise<{ slug: string; parent?: string }[]> => [])

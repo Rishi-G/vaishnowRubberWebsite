@@ -2555,10 +2555,6 @@
     "productsLabel": "Products",
     "headerLinks": [
       {
-        "label": "Company",
-        "href": "/#company"
-      },
-      {
         "label": "Industries",
         "href": "/industries"
       },
@@ -2619,19 +2615,19 @@
     "footerProductLinks": [
       {
         "label": "Railway components",
-        "href": "/?category=railway#products"
+        "href": "/products?category=railway"
       },
       {
         "label": "Hydraulic hoses",
-        "href": "/?category=hydraulic#products"
+        "href": "/products?category=hydraulic"
       },
       {
         "label": "Industrial hoses",
-        "href": "/?category=industrial#products"
+        "href": "/products?category=industrial"
       },
       {
         "label": "Automotive hoses",
-        "href": "/?category=automotive#products"
+        "href": "/products?category=automotive"
       }
     ],
     "footerCompanyLinks": [

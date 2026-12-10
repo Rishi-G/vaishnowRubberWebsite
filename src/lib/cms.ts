@@ -207,3 +207,17 @@ export const getCategories = cache(async (): Promise<Category[]> => {
   const res = await payload.find({ collection: 'product-categories', limit: 100, sort: 'order', depth: 0 })
   return res.docs.map((c: any) => ({ slug: c.slug, name: c.name, tabLabel: c.tabLabel, shortLabel: c.shortLabel, enquiryLabel: c.enquiryLabel ?? '' }))
 })
+
+/** A published editor-made page (the Pages collection) by slug, with its parent and images populated; or null. */
+export const getCmsPage = cache(async (slug: string) => {
+  const payload = await getPayloadClient()
+  const res = await payload.find({ collection: 'pages', depth: 1, limit: 1, where: { and: [{ slug: { equals: slug } }, { _status: { equals: 'published' } }] } })
+  return res.docs[0] ?? null
+})
+
+/** Every published editor-made page's address, for static generation. */
+export const getCmsPagePaths = cache(async (): Promise<{ slug: string; parent?: string }[]> => {
+  const payload = await getPayloadClient()
+  const res = await payload.find({ collection: 'pages', depth: 1, limit: 500, pagination: false, where: { _status: { equals: 'published' } } })
+  return res.docs.map((doc) => ({ slug: doc.slug, parent: doc.parent && typeof doc.parent === 'object' ? doc.parent.slug : undefined }))
+})

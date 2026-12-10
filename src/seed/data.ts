@@ -795,7 +795,6 @@ export const SETTINGS = {
 export const NAVIGATION = {
   productsLabel: 'Products',
   headerLinks: [
-    { label: 'Company', href: '/#company' },
     { label: 'Industries', href: '/industries' },
     { label: 'Resources', href: '/resources' },
     { label: 'Career', href: '/career' },
@@ -819,10 +818,10 @@ export const NAVIGATION = {
   footerCompanyHeading: 'Company',
   footerContactHeading: 'Works',
   footerProductLinks: [
-    { label: 'Railway components', href: '/?category=railway#products' },
-    { label: 'Hydraulic hoses', href: '/?category=hydraulic#products' },
-    { label: 'Industrial hoses', href: '/?category=industrial#products' },
-    { label: 'Automotive hoses', href: '/?category=automotive#products' },
+    { label: 'Railway components', href: '/products?category=railway' },
+    { label: 'Hydraulic hoses', href: '/products?category=hydraulic' },
+    { label: 'Industrial hoses', href: '/products?category=industrial' },
+    { label: 'Automotive hoses', href: '/products?category=automotive' },
   ],
   footerCompanyLinks: [
     { label: 'Company', href: '/#company' },

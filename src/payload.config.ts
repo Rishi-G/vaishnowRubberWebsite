@@ -13,6 +13,7 @@ import { ProductCategories } from './collections/ProductCategories'
 import { Jobs } from './collections/Jobs'
 import { Applications } from './collections/Applications'
 import { Storage } from './collections/Storage'
+import { Pages } from './collections/Pages'
 import { CompanyInfo } from './globals/CompanyInfo'
 import { SiteSettings } from './globals/SiteSettings'
 import { Navigation } from './globals/Navigation'
@@ -31,10 +32,18 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
     meta: {
-      titleSuffix: '— Vaishno Rubber CMS',
+      titleSuffix: '— VEXTRA CMS',
+      icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/assets/cms-icon.svg' }],
+    },
+    // the site's logo and brand colours in the admin (login screen and top bar); see components/admin/Brand.tsx
+    components: {
+      graphics: {
+        Logo: '/components/admin/Brand#AdminLogo',
+        Icon: '/components/admin/Brand#AdminIcon',
+      },
     },
   },
-  collections: [Products, ProductCategories, Jobs, Applications, Enquiries, Media, Storage, Users],
+  collections: [Pages, Products, ProductCategories, Jobs, Applications, Enquiries, Media, Storage, Users],
   globals: [CompanyInfo, SiteSettings, Navigation, Theme, ...PageGlobals],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',

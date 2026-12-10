@@ -97,14 +97,7 @@ export const CompanyPageGlobal = pageGlobal('page-company', 'Company page', '/',
 ])
 
 export const IndustriesPageGlobal = pageGlobal('page-industries', 'Industries page', '/industries', [
-  group('hero', 'Page header', [
-    text('title', 'Heading', 120),
-    textarea('lede', 'Intro line', 300),
-    {
-      ...(photo('image', 'Banner image') as GroupField),
-      admin: { description: 'A wide photo with an empty dark area on the left for the heading.' },
-    },
-  ]),
+  hero(null),
   {
     name: 'sectors',
     label: 'Sectors',
@@ -237,8 +230,8 @@ export const HomePageGlobal = pageGlobal('page-home', 'Home page', '/', [
   },
 ])
 
-export const ProductsPageGlobal = pageGlobal('page-products', 'Products page', '/', [
-  group('hero', 'Page header', [text('eyebrow', 'Small label', 40), text('title', 'Heading', 120), textarea('lede', 'Intro line', 300)]),
+export const ProductsPageGlobal = pageGlobal('page-products', 'Products page', '/products', [
+  hero('Plain white header (current design)', [text('eyebrow', 'Small label', 40)]),
   text('allLabel', '"All" tab label', 30),
   text('searchPlaceholder', 'Search box placeholder', 80),
   textarea('noMatch', 'No-match message ({q} = what was searched)', 300),

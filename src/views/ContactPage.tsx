@@ -5,7 +5,8 @@ import { CheckCircle2, Mail, MapPin, Phone, Send } from 'lucide-react'
 import type { PageRoute } from '@/types'
 import { useSiteData } from '@/lib/site-context'
 import { submitEnquiry } from '@/lib/submitEnquiry'
-import { ArtContour, SheetHero } from '@/components/site/graphics'
+import { ArtContour } from '@/components/site/graphics'
+import { PageHero } from '@/components/site/HeroBanner'
 import { fill } from '@/lib/content'
 import type { PageContent } from '@/seed/pages'
 
@@ -43,12 +44,7 @@ export const ContactPage: React.FC<Props> = ({ content: c }) => {
 
   return (
     <div className="bg-paper">
-      <SheetHero
-        crumbs={[{ label: 'Home', href: '/' }, { label: 'Contact' }]}
-        title={c.hero.title}
-        lede={c.hero.lede}
-        art={<ArtContour />}
-      />
+      <PageHero crumbs={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} hero={c.hero} art={<ArtContour />} />
 
       <div className="container grid gap-12 py-14 lg:grid-cols-12 lg:py-20">
         {/* laid out like the title block on a drawing: ruled cells, one fact each */}

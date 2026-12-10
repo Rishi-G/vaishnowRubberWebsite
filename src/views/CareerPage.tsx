@@ -6,7 +6,8 @@ import type { PageRoute } from '@/types'
 import { useSiteData } from '@/lib/site-context'
 import { fill } from '@/lib/content'
 import { submitApplication, resumeProblem } from '@/lib/submitApplication'
-import { ArtCareer, SheetHero } from '@/components/site/graphics'
+import { ArtCareer } from '@/components/site/graphics'
+import { PageHero } from '@/components/site/HeroBanner'
 import type { PageContent } from '@/seed/pages'
 
 interface Props {
@@ -52,7 +53,7 @@ export const CareerPage: React.FC<Props> = ({ content: c }) => {
 
   return (
     <div className="bg-paper">
-      <SheetHero crumbs={[{ label: 'Home', href: '/' }, { label: 'Career' }]} title={c.hero.title} lede={c.hero.lede} art={<ArtCareer />} />
+      <PageHero crumbs={[{ label: 'Home', href: '/' }, { label: 'Career' }]} hero={c.hero} art={<ArtCareer />} />
 
       <section aria-label="Company in numbers" className="border-b-2 border-ink bg-white">
         <dl className="container grid divide-y-2 divide-ink sm:grid-cols-3 sm:divide-x-2 sm:divide-y-0">

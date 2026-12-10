@@ -1,0 +1,131 @@
+/* VEXTRA branding for the Payload admin.
+   --vx-* colours are written by components/admin/Brand.tsx from the Theme global (Main brand colour etc.);
+   the values below are only the defaults until that runs. Payload's own styles sit in a CSS layer,
+   so these unlayered rules win without !important. */
+
+:root {
+  --vx-brand: #0c6db4;
+  --vx-brand-hover: #0a5b96;
+  --vx-accent: #f69c2f;
+  --vx-ink: #0a1a2b;
+  // focus rings in the brand colour
+  --accessibility-outline: 2px solid var(--vx-brand);
+}
+
+// the colour variables' <style> tag sits inside the logo/icon slot: never show it
+style.vx-brand-style {
+  display: none !important;
+}
+
+/* ── logo (login / first-user screens) and icon (top bar) ── */
+.vx-admin-logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+
+  img {
+    display: block;
+    width: 260px;
+    max-width: 70vw;
+    height: auto;
+  }
+}
+.vx-admin-logo__caption {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--vx-brand);
+}
+
+// the top bar slot is an 18px square: let the wordmark run wider than that
+.step-nav__home {
+  width: auto;
+  height: 22px;
+}
+.vx-admin-icon {
+  display: flex;
+  align-items: center;
+  height: 22px;
+
+  img {
+    display: block;
+    height: 22px;
+    width: auto;
+  }
+}
+
+// the logo is dark lettering: on the dark admin theme show the light logo if one is set,
+// otherwise put the normal logo on a small white panel (as the site does)
+.vx-admin-logo__dark {
+  display: none !important;
+}
+html[data-theme='dark'] {
+  .vx-admin-logo:has(.vx-admin-logo__dark) .vx-admin-logo__light,
+  .vx-admin-icon--has-dark .vx-admin-logo__light {
+    display: none !important;
+  }
+  .vx-admin-logo__dark {
+    display: block !important;
+  }
+  .vx-admin-logo:not(:has(.vx-admin-logo__dark)) .vx-admin-logo__light,
+  .vx-admin-icon:not(.vx-admin-icon--has-dark) .vx-admin-logo__light {
+    background: #fff;
+    border-radius: 4px;
+    padding: 3px 8px;
+    box-sizing: content-box;
+  }
+}
+
+/* ── login screen: a brand stripe across the top ── */
+.template-minimal::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--vx-brand) 0 70%, var(--vx-accent) 70% 100%);
+}
+
+/* ── buttons ── */
+.btn--style-primary:not(.btn--disabled) {
+  --color: #fff;
+  --bg-color: var(--vx-brand);
+  --hover-bg: var(--vx-brand-hover);
+  --hover-color: #fff;
+}
+.btn--style-secondary:not(.btn--disabled) {
+  --btn-border: 1px solid var(--vx-brand);
+  --hover-color: var(--vx-brand-hover);
+  --hover-btn-border: 1px solid var(--vx-brand-hover);
+}
+
+/* ── navigation: active page marker and link hover ── */
+.nav__link-indicator {
+  background: var(--vx-brand);
+  width: 3px;
+}
+.nav__link:hover,
+.nav__link.active {
+  color: var(--vx-brand);
+}
+
+/* ── form controls ── */
+.checkbox-input--checked .checkbox-input__input,
+.checkbox-input--checked .checkbox-input__styled-checkbox {
+  background-color: var(--vx-brand);
+  border-color: var(--vx-brand);
+}
+.tabs-field__tab-button:after {
+  background: var(--vx-brand);
+}
+.tabs-field__tab-button--active {
+  color: var(--vx-brand);
+}
+
+/* ── links inside the admin content (descriptions, rich text, list cells) ── */
+.rich-text a,
+.field-description a,
+.cell a {
+  color: var(--vx-brand);
+}

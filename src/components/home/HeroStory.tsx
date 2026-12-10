@@ -276,7 +276,7 @@ function HoseHero({ hero, family, tabs, triggerRef }: HeroProps & { family: Fami
         <div className="container relative z-10 h-full">
           {/* chapter 0 — intro */}
           <div data-chapter className="absolute left-6 top-4 max-w-[min(36rem,calc(100%-3rem))] lg:left-10 lg:top-8">
-            <HeroIntro hero={hero} tabs={tabs} primaryHref="/#products" primaryLabel={hero.primaryLabel} />
+            <HeroIntro hero={hero} tabs={tabs} primaryHref="/products" primaryLabel={hero.primaryLabel} />
           </div>
 
           {/* chapters 1–4 */}

@@ -3,7 +3,8 @@
 import React, { useMemo, useState } from 'react'
 import { Download, FileText } from 'lucide-react'
 import type { PageRoute } from '@/types'
-import { BoreDiagram, Gauge, HosePict, SheetHero } from '@/components/site/graphics'
+import { BoreDiagram, Gauge, HosePict } from '@/components/site/graphics'
+import { PageHero } from '@/components/site/HeroBanner'
 import type { PageContent } from '@/seed/pages'
 
 interface Props {
@@ -90,12 +91,7 @@ function Converter() {
 export const ResourcesPage: React.FC<Props> = ({ content: c }) => {
   return (
     <div className="bg-paper">
-      <SheetHero
-        crumbs={[{ label: 'Home', href: '/' }, { label: 'Resources' }]}
-        title={c.hero.title}
-        lede={c.hero.lede}
-        art={<Gauge value={0.42} readout="250" unit="bar, example reading" max="600 bar" />}
-      />
+      <PageHero crumbs={[{ label: 'Home', href: '/' }, { label: 'Resources' }]} hero={c.hero} art={<Gauge value={0.42} readout="250" unit="bar, example reading" max="600 bar" />} />
 
       <section className="container py-14 lg:py-20">
         <h2 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">{c.downloads.heading}</h2>

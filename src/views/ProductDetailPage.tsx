@@ -42,7 +42,7 @@ export const ProductDetailPage: React.FC<Props> = ({ productId, onOpenEnquiry })
   return (
     <div className="bg-white">
       <PageHead
-        crumbs={[{ label: 'Home', href: '/' }, { label: 'Products', href: '/#products' }, { label: product.categoryLabel, href: `/?category=${product.category}#products` }, { label: product.name }]}
+        crumbs={[{ label: 'Home', href: '/' }, { label: 'Products', href: '/products' }, { label: product.categoryLabel, href: `/products?category=${product.category}` }, { label: product.name }]}
         eyebrow={product.categoryLabel}
         title={product.name}
         lede={product.tagline}

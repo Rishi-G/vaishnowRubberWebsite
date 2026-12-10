@@ -9,6 +9,19 @@ import type { GalleryCategory } from '@/lib/gallery'
 
 const t = (...items: string[]) => items.map((text) => ({ text }))
 const photo = (src: string, alt: string, caption = '') => ({ src, alt, caption })
+/**
+ * Inner-page header style (see PageHero): 'default' = the page's own design (drawing or plain header),
+ * or one banner image, a photo collage, or an image slider. Empty photo lists fall back to 'default'.
+ */
+export type HeroMode = 'default' | 'image' | 'collage' | 'slider'
+type HeaderPhoto = { src: string; alt: string }
+const media = (mode: HeroMode = 'default', image = photo('', '', '')) => ({
+  mode,
+  image,
+  collage: [] as HeaderPhoto[],
+  slides: [] as HeaderPhoto[],
+  slideSeconds: 6,
+})
 
 export const PAGES = {
   products: {
@@ -16,6 +29,7 @@ export const PAGES = {
       eyebrow: 'Product range',
       title: 'Railway components and VEXTRA hoses.',
       lede: 'Search by name, standard or product code. Hose data sheets list every size with working and burst pressure.',
+      ...media(),
     },
     allLabel: 'All',
     searchPlaceholder: 'Search name, standard or code',
@@ -103,6 +117,7 @@ export const PAGES = {
     hero: {
       title: 'Talk to the Moradabad works.',
       lede: 'Send a requirement, specification or drawing for a quotation, or ask about export and technology partnerships.',
+      ...media(),
     },
     infoBox: {
       title: 'Have a product and size in mind?',
@@ -178,7 +193,7 @@ export const PAGES = {
     hero: {
       title: 'Where VEXTRA products work.',
       lede: 'The sectors we supply today, and the products we make for each.',
-      image: photo('/assets/industries/hero-banner.webp', 'Hydraulic hoses with steel fittings in front of the Vaishno Rubber works at dusk, with earthmoving machines behind', ''),
+      ...media('image', photo('/assets/industries/hero-banner.webp', 'Hydraulic hoses with steel fittings in front of the Vaishno Rubber works at dusk, with earthmoving machines behind', '')),
     },
     sectors: [
       {
@@ -207,6 +222,7 @@ export const PAGES = {
     hero: {
       title: 'Catalogue, certificate and hose guidance.',
       lede: 'Downloads, installation guidance and two calculators taken from the VEXTRA catalogue.',
+      ...media(),
     },
     downloads: {
       heading: 'Downloads',
@@ -242,6 +258,7 @@ export const PAGES = {
     hero: {
       title: 'Build your career with VEXTRA.',
       lede: 'Join the team that makes hydraulic, industrial and railway rubber products at our Moradabad works. Send your details and resume below.',
+      ...media(),
     },
     stats: [
       { value: '2014', label: 'Company incorporated' },

@@ -7,6 +7,7 @@
 import { useSiteData } from '@/lib/site-context'
 import type { PageContent } from '@/seed/pages'
 import { HomePage } from '@/views/HomePage'
+import { ProductsPage } from '@/views/ProductsPage'
 import { ProductDetailPage } from '@/views/ProductDetailPage'
 import { IndustriesPage } from '@/views/IndustriesPage'
 import { ResourcesPage } from '@/views/ResourcesPage'
@@ -18,9 +19,10 @@ function useNav() {
   return { onNavigate: navigate, onOpenEnquiry: openEnquiry }
 }
 
-export const HomeView = ({ content, products, company }: { content: PageContent<'home'>; products: PageContent<'products'>; company: PageContent<'company'> }) => (
-  <HomePage content={content} products={products} company={company} />
+export const HomeView = ({ content, company }: { content: PageContent<'home'>; company: PageContent<'company'> }) => (
+  <HomePage content={content} company={company} />
 )
+export const ProductsView = ({ content }: { content: PageContent<'products'> }) => <ProductsPage content={content} />
 export const ProductDetailView = ({ productId }: { productId: string }) => (
   <ProductDetailPage productId={productId} {...useNav()} />
 )

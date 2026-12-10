@@ -15,7 +15,7 @@ const links = (name: string, label: string, description: string): Field => ({
       type: 'row',
       fields: [
         { name: 'label', type: 'text', required: true, maxLength: 40 },
-        { name: 'href', label: 'Link', type: 'text', required: true, validate: validHref, admin: { description: 'e.g. /#company (a section of Home), /?category=hydraulic#products or /industries' } },
+        { name: 'href', label: 'Link', type: 'text', required: true, validate: validHref, admin: { description: 'e.g. /industries, /products?category=hydraulic or /#company (a section of Home)' } },
       ],
     },
   ],

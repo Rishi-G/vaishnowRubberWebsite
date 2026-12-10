@@ -25,6 +25,7 @@ export const Products: CollectionConfig = {
       ({ doc }) => {
         try {
           revalidatePath('/')
+          revalidatePath('/products')
           revalidatePath(`/products/${doc.slug}`)
         } catch {
           // outside a Next.js request (e.g. seeding)

@@ -6,7 +6,7 @@ import { ArrowRight } from 'lucide-react'
 import type { PageRoute } from '@/types'
 import { useSiteData } from '@/lib/site-context'
 import { Photo } from '@/components/site/graphics'
-import { HeroBanner } from '@/components/site/HeroBanner'
+import { PageHero } from '@/components/site/HeroBanner'
 import type { PageContent } from '@/seed/pages'
 
 interface Props {
@@ -19,12 +19,7 @@ export const IndustriesPage: React.FC<Props> = ({ content: c }) => {
   const { products } = useSiteData()
   return (
     <div className="bg-paper">
-      <HeroBanner
-        crumbs={[{ label: 'Home', href: '/' }, { label: 'Industries' }]}
-        title={c.hero.title}
-        lede={c.hero.lede}
-        image={c.hero.image}
-      />
+      <PageHero crumbs={[{ label: 'Home', href: '/' }, { label: 'Industries' }]} hero={c.hero} />
 
       {c.sectors.map((s, i) => {
         const items = products.filter((p) => p.category === s.category).slice(0, 8)
@@ -52,7 +47,7 @@ export const IndustriesPage: React.FC<Props> = ({ content: c }) => {
                     </li>
                   ))}
                 </ul>
-                <Link href={`/?category=${s.category}#products`} className="mt-6 inline-flex items-center gap-1.5 font-bold text-brand-blue hover:text-brand-hover">
+                <Link href={`/products?category=${s.category}`} className="mt-6 inline-flex items-center gap-1.5 font-bold text-brand-blue hover:text-brand-hover">
                   See all {s.title.toLowerCase()} products <ArrowRight size={16} />
                 </Link>
               </div>
