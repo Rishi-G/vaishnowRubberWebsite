@@ -60,7 +60,16 @@ GitHub Pages cannot run the CMS: `/admin`, logins, saving and uploads need a Nod
 |---|---|---|
 | Cloudflare quick tunnel | A public HTTPS link to the dev server on your own Mac, no account: `brew install cloudflared`, then `cloudflared tunnel --url http://localhost:3100` → `https://<random>.trycloudflare.com/admin` | Works only while the Mac and `npm run dev` are running. Best for a live call. `next.config.ts` allows `*.trycloudflare.com` in `allowedDevOrigins`, which the dev server needs to serve its scripts through the link. |
 | Render (free web service) | A permanent link (`https://<name>.onrender.com/admin`), redeployed on every push to GitHub | Sleeps after 15 min idle (~1 min to wake: open it before the meeting). Edits and uploads are lost on restart or redeploy; it comes back to the committed `vaishno.db`, which suits a demo. Commit the `media/` uploads (git-ignored today) so the demo has its images. |
-| GitHub Codespaces | The project running in the cloud from the repo, port made public to share | Limited free hours per month, the link changes, it stops when idle. |
+| GitHub Codespaces | The project running in the cloud from the repo, with a shareable link (steps below) | Limited free hours per month, the link changes per codespace, it stops when idle. |
+
+**Showcasing with GitHub Codespaces** (set up in `.devcontainer/`):
+
+1. On the repo page on GitHub: **Code → Codespaces → Create codespace on main**. The first start takes a few minutes: `.devcontainer/setup.sh` installs packages, writes a `.env` with a fresh `PAYLOAD_SECRET`, and rebuilds the git-ignored `media/` upload folder from the copies in `public/assets`.
+2. The site starts by itself (`npm run dev`, port 3000) and opens in a browser tab; the CMS is at `/admin` on the same link (`https://<codespace-name>-3000.app.github.dev/admin`). Sign in with an admin account from the committed `vaishno.db`.
+3. To share the link, port 3000 must be **Public**. The setup tries this on every start; if the Ports tab still shows it as Private: right-click port 3000 → **Port Visibility → Public**. Anyone with the link can see the site; the admin still needs a login.
+4. Stop it when done (GitHub → Codespaces → ⋯ → **Stop codespace**); it also stops by itself after about 30 minutes idle. Starting it again keeps its data and link; deleting it discards edits made inside it.
+
+Edits made in a codespace stay in that codespace's copy of `vaishno.db` until you commit and push them from its terminal. Free personal accounts get a monthly allowance of codespace hours and storage (check GitHub's current Codespaces billing page); a 2-core machine uses it at twice the clock rate. `next.config.ts` allows `*.app.github.dev` and `*.trycloudflare.com` for the dev server's scripts and the admin's server actions, which these forwarded links need.
 
 **For production (files must persist, always on):**
 

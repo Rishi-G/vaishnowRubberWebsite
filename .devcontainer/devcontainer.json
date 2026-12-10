@@ -1,0 +1,23 @@
+{
+  // GitHub Codespaces / Dev Containers: the site and the CMS running in the cloud, for showcasing.
+  // Create one from the repo page: Code → Codespaces → Create codespace on main. See README, "Hosting the CMS".
+  "name": "VEXTRA website + CMS",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-24-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "hostRequirements": { "cpus": 2, "memory": "8gb" },
+  // Once, when the codespace is created: install packages, write .env, restore the CMS uploads.
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  // Every time it starts: try to make the site's port public so the link can be shared (see setup.sh).
+  "postStartCommand": "bash .devcontainer/setup.sh --share",
+  // When you open it: start the site and the CMS (http port 3000) in a terminal.
+  "postAttachCommand": { "site": "npm run dev" },
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": { "label": "Website + CMS (/admin)", "onAutoForward": "openBrowser" }
+  },
+  "customizations": {
+    "codespaces": { "openFiles": ["README.md"] }
+  }
+}
