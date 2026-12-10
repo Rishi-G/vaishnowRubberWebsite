@@ -135,31 +135,42 @@ const WORKS =
 
 export const PRODUCTS: Product[] = [
   /* — Railway components (listed in the ISO 14001 scope and the client brief) — */
-  component(
-    'elastomeric-pads-design-b',
-    'Elastomeric Pads (Design-B)',
-    'Elastomeric pads for Indian Railways and OEMs',
-    `Elastomeric pads (Design-B) supplied to Indian Railways and railway OEMs. ${WORKS}`,
-    ['Indian Railways', 'Railway OEMs'],
-  ),
+  {
+    ...component(
+      'elastomeric-pads-design-b',
+      'Elastomeric Pads (Design-B)',
+      'Metal bonded elastomeric pad for the side frame and adapter of freight bogies',
+      'Metal bonded elastomeric pad designed for installation between the side frame and adapter of freight bogies. The pad absorbs vibration, reduces wheel wear, accommodates compressive and shear loads, and improves operational reliability under severe railway service conditions.',
+      ['CASNUB 22W / 22W(M)', 'CASNUB 22NL / 22NLB', 'CASNUB 22HS / 22HS(M)', '22RFT Bogies', 'LCCF 20(C)', 'IRF108HS', 'LWLH25 Bogies'],
+    ),
+    standard: 'RDSO Specification No. WD-20-MISC-95 (Revision-5)',
+  },
   {
     ...component(
       'air-brake-hose-coupling',
       "Air Brake Hose Assembly (Feed Pipe & Brake Pipe)",
       "Reinforced rubber air brake hose assemblies for brake pipe (BP) and feed pipe (FP)",
-      "Air Brake Hose Assembly is a critical pneumatic connection used between railway vehicles for the transmission of compressed air in the braking system. The hose assembly comprises a reinforced rubber hose with end fittings and is designed to withstand severe pressure, vibration, weathering, and mechanical stresses encountered in railway service.",
+      "Air Brake End Hose Assembly designed for railway brake systems in accordance with AAR Specification M-601. The hose provides a flexible and reliable air connection between railway vehicles for brake operation under severe service conditions. Wrapped hose construction with railway-grade end fittings.",
       ["Passenger Coaches", "Freight Wagons", "EMUs", "MEMUs", "DEMUs", "Locomotives"],
     ),
-    standard: "Conforming to AAR M-601",
+    standard: "AAR Specification M-601 – Hose, Wrapped, Air Brake End Hose Assembly",
+    construction: {
+      tube: 'Oil-resistant Chloroprene (CR) rubber compound',
+      reinforcement: 'Minimum 3 plies polyester fabric reinforcement',
+      cover: 'Weather and oil-resistant Chloroprene rubber compound',
+    },
     features: ["Brake Pipe (BP) Hose — transmits brake control pressure throughout the train", "Feed Pipe (FP) Hose — supplies compressed air for charging auxiliary reservoirs and brake systems"],
   },
-  component(
-    'inter-car-gangway-mounting',
-    'Inter-car Gangway Mounting (Vestibules)',
-    'Inter-car gangway mountings for passenger coaches',
-    `Inter-car gangway mounting (vestibule) products for Indian Railways. ${WORKS}`,
-    ['Indian Railways'],
-  ),
+  {
+    ...component(
+      'inter-car-gangway-mounting',
+      'Inter-car Gangway Mounting (Vestibules)',
+      'Flexible rubber connection between adjacent passenger coaches',
+      'Elastomer flange connections are flexible rubber components installed in inter-car gangway (vestibule) systems of passenger coaches. They provide a weather-tight, vibration-resistant connection between adjacent coaches while accommodating relative movement during operation. They also contribute to passenger safety, comfort, noise reduction and environmental sealing.',
+      ['LHB Passenger Coaches', 'Conventional BG Passenger Coaches', 'MG Passenger Coaches', 'Railway Vestibule & Intercommunication Systems'],
+    ),
+    standard: 'RDSO/2007/CG-05 (Rev.1)',
+  },
   component(
     'uic-elastomer-flange-connections',
     'UIC Type Elastomer Flange Connections',
@@ -167,34 +178,50 @@ export const PRODUCTS: Product[] = [
     `UIC type elastomer flange connections for inter-communication between passenger coaches. ${WORKS}`,
     ['Passenger coaches'],
   ),
-  component(
-    'elastomer-metal-bonded-fiat-bogie',
-    'Elastomer-Metal Bonded Items for FIAT Bogie',
-    'Rubber-to-metal bonded components for FIAT bogies',
-    `Elastomer-metal bonded items for FIAT bogies. ${WORKS}`,
-    ['Railway bogies'],
-  ),
-  component(
-    'pu-constant-contact-side-bearers',
-    'PU Constant Contact Side Bearers (PU CCSB)',
-    'Polyurethane side bearers for freight stock bogies',
-    `Polyurethane constant contact side bearers (PU CCSB) used in freight stock operating on bogies. The works has PU casting machinery from Covestro Elastomers SAS, France.`,
-    ['Freight stock bogies'],
-  ),
-  component(
-    'elastic-ring-traction-link',
-    'Elastic Ring for Traction Link',
-    'Elastic rings for three-phase electric locomotives',
-    `Elastic ring used in the traction link of three-phase electric locomotives. ${WORKS}`,
-    ['Three-phase electric locomotives'],
-  ),
-  component(
-    'spheriblocs',
-    'Spheriblocs',
-    'Spheriblocs for Indian Railways',
-    `Spheriblocs for Indian Railways. ${WORKS}`,
-    ['Indian Railways'],
-  ),
+  {
+    ...component(
+      'elastomer-metal-bonded-fiat-bogie',
+      'Elastomer-Metal Bonded Items for FIAT Bogie',
+      'Rubber-to-metal bonded components for FIAT bogies',
+      'Metal bonded rubber components are critical primary and secondary suspension elements used in FIAT bogies. These components provide vibration isolation, load transfer, suspension flexibility, ride comfort and dynamic stability under high-speed railway operating conditions. They are manufactured using engineered rubber compounds permanently bonded to metallic inserts for long service life and reliable performance.',
+      ['Traction Centre Elastic Joint', 'Rubber Pad for Primary Suspension', 'Primary Bump Stop', 'Lateral Bump Stop', 'Axle Box Pivot Bush', 'Ball Joint Traction Lever', 'Ball Joint Roll Link', 'Rubber Pad for Longitudinal Bump Stop', 'Rubber Spring'],
+    ),
+    standard: 'RDSO Specification No. RDSO/CG/S/23004',
+  },
+  {
+    ...component(
+      'pu-constant-contact-side-bearers',
+      'PU Constant Contact Side Bearers (PU CCSB)',
+      'Polyurethane side bearers for freight stock bogies',
+      'Polyurethane constant contact side bearer (PU CCSB) is a resilient suspension element installed between the bogie bolster and body bolster of freight wagons. It maintains continuous contact between the wagon body and bogie, controls roll motion, improves ride stability, minimizes hunting oscillation and absorbs dynamic impacts during loaded and empty wagon operations.',
+      ['For use in CASNUB freight bogies of Indian Railways'],
+    ),
+    standard: 'RDSO Specification No. WD-38-MISC-2004 (Rev.-3)',
+    variants: [
+      { design: 'Design A', applicableFor: 'CASNUB 22HS, CASNUB 22HS (Mod-I & Mod-II)' },
+      { design: 'Design B', applicableFor: 'CASNUB 22NLB' },
+    ],
+  },
+  {
+    ...component(
+      'elastic-ring-traction-link',
+      'Elastic Ring for Traction Link',
+      'Elastic rings for three-phase electric locomotives',
+      'Elastic rings are high-performance cast polyurethane elastomer components used in the traction link assembly of three-phase electric locomotives. They provide a resilient connection between the locomotive body and bogie, transmitting traction and braking forces while allowing controlled movement and vibration isolation.',
+      ['Traction Link Assembly', 'Bogie-to-Body Connection', 'Traction & Braking Force Transmission', 'Suitable for WAP-5, WAP-7 and WAG-9 locomotives'],
+    ),
+    standard: 'RDSO/2007/EL/SPEC/0053 (Rev.2)',
+  },
+  {
+    ...component(
+      'spheriblocs',
+      'Spheriblocs',
+      'Rubber-to-metal bonded elastic elements for electric locomotive bogies',
+      'Spheriblocs are high-performance rubber-to-metal bonded elastic elements designed for load transmission, vibration isolation, and controlled movement in locomotive bogie suspensions. They provide radial, axial, torsional, and conical flexibility while maintaining dimensional stability under severe dynamic railway operating conditions.',
+      ['Axle Guide Rod Spheribloc', 'Torque Arm Spheribloc', 'Traction Motor Spheribloc', 'Traction Motor Support Arm Spheribloc', 'Gear Case Suspension Spheribloc', 'Suitable for WAP5, WAP7 & WAG9 locomotives'],
+    ),
+    standard: 'RDSO/2007/EL/SPEC/0051 Rev.4',
+  },
 
   /* — Hydraulic hoses — */
   hose({
@@ -588,6 +615,15 @@ const photos = (id: string, base: string, n: number, alt: string, patch: Partial
 }
 photos('elastomeric-pads-design-b', 'em-pad', 4, 'Elastomeric pad (Design-B)')
 photos('inter-car-gangway-mounting', 'vestibule', 5, 'Rubber vestibule for passenger coaches')
+/** Air brake end hose: the picture supplied by the client (a render of the hoses under a coach). */
+const airBrake = PRODUCTS.find((x) => x.id === 'air-brake-hose-coupling')
+if (airBrake)
+  Object.assign(airBrake, {
+    show3d: true,
+    showGallery: true,
+    image: '/assets/products/air-brake-1.png',
+    gallery: [{ url: '/assets/products/air-brake-1.png', kind: 'product' as const, caption: 'Air brake end hose assemblies (illustration)' }],
+  })
 
 /** FIAT bogie items: one client photograph per part (captions carry the part and its PL number), then the steel forgings. */
 const FIAT_PHOTOS: [string, string][] = [
@@ -759,7 +795,6 @@ export const SETTINGS = {
 export const NAVIGATION = {
   productsLabel: 'Products',
   headerLinks: [
-    { label: 'Company', href: '/company' },
     { label: 'Industries', href: '/industries' },
     { label: 'Resources', href: '/resources' },
     { label: 'Career', href: '/career' },
@@ -789,7 +824,7 @@ export const NAVIGATION = {
     { label: 'Automotive hoses', href: '/products?category=automotive' },
   ],
   footerCompanyLinks: [
-    { label: 'Company', href: '/company' },
+    { label: 'Company', href: '/#company' },
     { label: 'Industries', href: '/industries' },
     { label: 'Technical resources', href: '/resources' },
     { label: 'Contact', href: '/contact' },

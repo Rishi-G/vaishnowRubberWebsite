@@ -6,13 +6,18 @@
       "kind": "component",
       "category": "railway",
       "categoryLabel": "Railway Components",
-      "standard": "Specification & drawings on request",
-      "tagline": "Elastomeric pads for Indian Railways and OEMs",
-      "description": "Elastomeric pads (Design-B) supplied to Indian Railways and railway OEMs. Manufactured at the Moradabad works, which has in-house compound mixing, automated rubber injection moulding and shear-fatigue testing.",
+      "standard": "RDSO Specification No. WD-20-MISC-95 (Revision-5)",
+      "tagline": "Metal bonded elastomeric pad for the side frame and adapter of freight bogies",
+      "description": "Metal bonded elastomeric pad designed for installation between the side frame and adapter of freight bogies. The pad absorbs vibration, reduces wheel wear, accommodates compressive and shear loads, and improves operational reliability under severe railway service conditions.",
       "features": [],
       "applications": [
-        "Indian Railways",
-        "Railway OEMs"
+        "CASNUB 22W / 22W(M)",
+        "CASNUB 22NL / 22NLB",
+        "CASNUB 22HS / 22HS(M)",
+        "22RFT Bogies",
+        "LCCF 20(C)",
+        "IRF108HS",
+        "LWLH25 Bogies"
       ],
       "recommendedFluids": [],
       "image": "/assets/products/em-pad-1.jpg",
@@ -47,13 +52,18 @@
       "kind": "component",
       "category": "railway",
       "categoryLabel": "Railway Components",
-      "standard": "Conforming to AAR M-601",
+      "standard": "AAR Specification M-601 – Hose, Wrapped, Air Brake End Hose Assembly",
       "tagline": "Reinforced rubber air brake hose assemblies for brake pipe (BP) and feed pipe (FP)",
-      "description": "Air Brake Hose Assembly is a critical pneumatic connection used between railway vehicles for the transmission of compressed air in the braking system. The hose assembly comprises a reinforced rubber hose with end fittings and is designed to withstand severe pressure, vibration, weathering, and mechanical stresses encountered in railway service.",
+      "description": "Air Brake End Hose Assembly designed for railway brake systems in accordance with AAR Specification M-601. The hose provides a flexible and reliable air connection between railway vehicles for brake operation under severe service conditions. Wrapped hose construction with railway-grade end fittings.",
       "features": [
         "Brake Pipe (BP) Hose — transmits brake control pressure throughout the train",
         "Feed Pipe (FP) Hose — supplies compressed air for charging auxiliary reservoirs and brake systems"
       ],
+      "construction": {
+        "tube": "Oil-resistant Chloroprene (CR) rubber compound",
+        "reinforcement": "Minimum 3 plies polyester fabric reinforcement",
+        "cover": "Weather and oil-resistant Chloroprene rubber compound"
+      },
       "applications": [
         "Passenger Coaches",
         "Freight Wagons",
@@ -63,10 +73,17 @@
         "Locomotives"
       ],
       "recommendedFluids": [],
+      "image": "/assets/products/air-brake-1.png",
       "isHero": false,
       "show3d": true,
-      "showGallery": false,
-      "gallery": [],
+      "showGallery": true,
+      "gallery": [
+        {
+          "url": "/assets/products/air-brake-1.png",
+          "kind": "product",
+          "caption": "Air brake end hose assemblies (illustration)"
+        }
+      ],
       "variants": [],
       "specs": []
     },
@@ -76,12 +93,15 @@
       "kind": "component",
       "category": "railway",
       "categoryLabel": "Railway Components",
-      "standard": "Specification & drawings on request",
-      "tagline": "Inter-car gangway mountings for passenger coaches",
-      "description": "Inter-car gangway mounting (vestibule) products for Indian Railways. Manufactured at the Moradabad works, which has in-house compound mixing, automated rubber injection moulding and shear-fatigue testing.",
+      "standard": "RDSO/2007/CG-05 (Rev.1)",
+      "tagline": "Flexible rubber connection between adjacent passenger coaches",
+      "description": "Elastomer flange connections are flexible rubber components installed in inter-car gangway (vestibule) systems of passenger coaches. They provide a weather-tight, vibration-resistant connection between adjacent coaches while accommodating relative movement during operation. They also contribute to passenger safety, comfort, noise reduction and environmental sealing.",
       "features": [],
       "applications": [
-        "Indian Railways"
+        "LHB Passenger Coaches",
+        "Conventional BG Passenger Coaches",
+        "MG Passenger Coaches",
+        "Railway Vestibule & Intercommunication Systems"
       ],
       "recommendedFluids": [],
       "image": "/assets/products/vestibule-1.jpg",
@@ -120,12 +140,20 @@
       "kind": "component",
       "category": "railway",
       "categoryLabel": "Railway Components",
-      "standard": "Specification & drawings on request",
+      "standard": "RDSO Specification No. RDSO/CG/S/23004",
       "tagline": "Rubber-to-metal bonded components for FIAT bogies",
-      "description": "Elastomer-metal bonded items for FIAT bogies. Manufactured at the Moradabad works, which has in-house compound mixing, automated rubber injection moulding and shear-fatigue testing.",
+      "description": "Metal bonded rubber components are critical primary and secondary suspension elements used in FIAT bogies. These components provide vibration isolation, load transfer, suspension flexibility, ride comfort and dynamic stability under high-speed railway operating conditions. They are manufactured using engineered rubber compounds permanently bonded to metallic inserts for long service life and reliable performance.",
       "features": [],
       "applications": [
-        "Railway bogies"
+        "Traction Centre Elastic Joint",
+        "Rubber Pad for Primary Suspension",
+        "Primary Bump Stop",
+        "Lateral Bump Stop",
+        "Axle Box Pivot Bush",
+        "Ball Joint Traction Lever",
+        "Ball Joint Roll Link",
+        "Rubber Pad for Longitudinal Bump Stop",
+        "Rubber Spring"
       ],
       "recommendedFluids": [],
       "image": "/assets/products/fiat-1.jpg",
@@ -188,19 +216,28 @@
       "kind": "component",
       "category": "railway",
       "categoryLabel": "Railway Components",
-      "standard": "Specification & drawings on request",
+      "standard": "RDSO Specification No. WD-38-MISC-2004 (Rev.-3)",
       "tagline": "Polyurethane side bearers for freight stock bogies",
-      "description": "Polyurethane constant contact side bearers (PU CCSB) used in freight stock operating on bogies. The works has PU casting machinery from Covestro Elastomers SAS, France.",
+      "description": "Polyurethane constant contact side bearer (PU CCSB) is a resilient suspension element installed between the bogie bolster and body bolster of freight wagons. It maintains continuous contact between the wagon body and bogie, controls roll motion, improves ride stability, minimizes hunting oscillation and absorbs dynamic impacts during loaded and empty wagon operations.",
       "features": [],
       "applications": [
-        "Freight stock bogies"
+        "For use in CASNUB freight bogies of Indian Railways"
       ],
       "recommendedFluids": [],
       "isHero": false,
       "show3d": true,
       "showGallery": false,
       "gallery": [],
-      "variants": [],
+      "variants": [
+        {
+          "design": "Design A",
+          "applicableFor": "CASNUB 22HS, CASNUB 22HS (Mod-I & Mod-II)"
+        },
+        {
+          "design": "Design B",
+          "applicableFor": "CASNUB 22NLB"
+        }
+      ],
       "specs": []
     },
     {
@@ -209,12 +246,15 @@
       "kind": "component",
       "category": "railway",
       "categoryLabel": "Railway Components",
-      "standard": "Specification & drawings on request",
+      "standard": "RDSO/2007/EL/SPEC/0053 (Rev.2)",
       "tagline": "Elastic rings for three-phase electric locomotives",
-      "description": "Elastic ring used in the traction link of three-phase electric locomotives. Manufactured at the Moradabad works, which has in-house compound mixing, automated rubber injection moulding and shear-fatigue testing.",
+      "description": "Elastic rings are high-performance cast polyurethane elastomer components used in the traction link assembly of three-phase electric locomotives. They provide a resilient connection between the locomotive body and bogie, transmitting traction and braking forces while allowing controlled movement and vibration isolation.",
       "features": [],
       "applications": [
-        "Three-phase electric locomotives"
+        "Traction Link Assembly",
+        "Bogie-to-Body Connection",
+        "Traction & Braking Force Transmission",
+        "Suitable for WAP-5, WAP-7 and WAG-9 locomotives"
       ],
       "recommendedFluids": [],
       "isHero": false,
@@ -230,12 +270,17 @@
       "kind": "component",
       "category": "railway",
       "categoryLabel": "Railway Components",
-      "standard": "Specification & drawings on request",
-      "tagline": "Spheriblocs for Indian Railways",
-      "description": "Spheriblocs for Indian Railways. Manufactured at the Moradabad works, which has in-house compound mixing, automated rubber injection moulding and shear-fatigue testing.",
+      "standard": "RDSO/2007/EL/SPEC/0051 Rev.4",
+      "tagline": "Rubber-to-metal bonded elastic elements for electric locomotive bogies",
+      "description": "Spheriblocs are high-performance rubber-to-metal bonded elastic elements designed for load transmission, vibration isolation, and controlled movement in locomotive bogie suspensions. They provide radial, axial, torsional, and conical flexibility while maintaining dimensional stability under severe dynamic railway operating conditions.",
       "features": [],
       "applications": [
-        "Indian Railways"
+        "Axle Guide Rod Spheribloc",
+        "Torque Arm Spheribloc",
+        "Traction Motor Spheribloc",
+        "Traction Motor Support Arm Spheribloc",
+        "Gear Case Suspension Spheribloc",
+        "Suitable for WAP5, WAP7 & WAG9 locomotives"
       ],
       "recommendedFluids": [],
       "isHero": false,
@@ -2510,10 +2555,6 @@
     "productsLabel": "Products",
     "headerLinks": [
       {
-        "label": "Company",
-        "href": "/company"
-      },
-      {
         "label": "Industries",
         "href": "/industries"
       },
@@ -2592,7 +2633,7 @@
     "footerCompanyLinks": [
       {
         "label": "Company",
-        "href": "/company"
+        "href": "/#company"
       },
       {
         "label": "Industries",
@@ -2802,7 +2843,7 @@
     "company": {
       "hero": {
         "title": "Vaishno Rubber Industries Pvt. Ltd.",
-        "lede": "Maker of VEXTRA hoses and railway rubber components, at a works in Moradabad, Uttar Pradesh.",
+        "lede": "Manufacturer of VEXTRA hoses and railway rubber components, at a works in Moradabad, Uttar Pradesh.",
         "mode": "image",
         "image": {
           "src": "/assets/company/hero-banner.webp",
@@ -2848,7 +2889,7 @@
         "paragraph1": "Vaishno Rubber Industries Pvt. Ltd. was incorporated on {incorporated} by {founders}. {profile}",
         "paragraph2": "The production unit in Moradabad (U.P.) is spread over {landArea}. The company also runs a laboratory (R&D) that tests the quality of each batch of rubber it makes.",
         "photo": {
-          "src": "http://localhost:3000/api/media/file/vestibule%20(1).jpg",
+          "src": "/api/media/file/vestibule%20(1).jpg",
           "alt": "The works floor at Moradabad, with moulded parts stacked in the background",
           "caption": "On the works floor at Moradabad."
         }
@@ -2869,13 +2910,13 @@
         "items": [
           {
             "category": "factory",
-            "src": "http://localhost:3000/api/media/file/factory-hall-technical-dept.webp",
+            "src": "/api/media/file/factory-hall-technical-dept.webp",
             "alt": "Factory hall at Moradabad with the technical department laboratory block and the general process flow chart",
             "caption": "The works floor and the technical department block."
           },
           {
             "category": "factory",
-            "src": "http://localhost:3000/api/media/file/factory-lab-qa-block.webp",
+            "src": "/api/media/file/factory-lab-qa-block.webp",
             "alt": "Technical department laboratory and quality assurance block seen from the shop floor",
             "caption": "Laboratory and QA block on the shop floor."
           },
@@ -2905,61 +2946,61 @@
           },
           {
             "category": "departments",
-            "src": "http://localhost:3000/api/media/file/dept-testing-laboratory.webp",
+            "src": "/api/media/file/dept-testing-laboratory.webp",
             "alt": "Testing laboratory with the flame, smoke and toxicity test machines",
             "caption": "The testing laboratory."
           },
           {
             "category": "lab",
-            "src": "http://localhost:3000/api/media/file/lab-oxygen-index-toxicity.webp",
+            "src": "/api/media/file/lab-oxygen-index-toxicity.webp",
             "alt": "Technician at the oxygen index apparatus and toxicity tester",
             "caption": "Oxygen index and toxicity testing."
           },
           {
             "category": "lab",
-            "src": "http://localhost:3000/api/media/file/lab-height-gauge.webp",
+            "src": "/api/media/file/lab-height-gauge.webp",
             "alt": "Digital height gauge reading on the granite surface table",
             "caption": "Dimensional checks with a digital height gauge."
           },
           {
             "category": "lab",
-            "src": "http://localhost:3000/api/media/file/lab-cold-chamber-hoses.webp",
+            "src": "/api/media/file/lab-cold-chamber-hoses.webp",
             "alt": "Hose assemblies fitted inside the low-temperature test chamber",
             "caption": "Hose assemblies under test in the cold chamber."
           },
           {
             "category": "machines",
-            "src": "http://localhost:3000/api/media/file/machine-din-abrasion-tester.webp",
+            "src": "/api/media/file/machine-din-abrasion-tester.webp",
             "alt": "DIN abrasion tester with its abrasive drum",
             "caption": "DIN abrasion tester."
           },
           {
             "category": "machines",
-            "src": "http://localhost:3000/api/media/file/machine-mooney-viscometer.webp",
+            "src": "/api/media/file/machine-mooney-viscometer.webp",
             "alt": "Mooney viscometer with a rubber sample between the dies",
             "caption": "Mooney viscometer for rubber compound."
           },
           {
             "category": "machines",
-            "src": "http://localhost:3000/api/media/file/machine-fatigue-test-rig.webp",
+            "src": "/api/media/file/machine-fatigue-test-rig.webp",
             "alt": "Fatigue test rig with its control panel and data-logging computer",
             "caption": "Fatigue test rig and control panel."
           },
           {
             "category": "people",
-            "src": "http://localhost:3000/api/media/file/people-surface-table-inspection.webp",
+            "src": "/api/media/file/people-surface-table-inspection.webp",
             "alt": "Inspector measuring a part on the granite surface table",
             "caption": "Dimensional inspection on the surface table."
           },
           {
             "category": "people",
-            "src": "http://localhost:3000/api/media/file/people-cold-chamber-test.webp",
+            "src": "/api/media/file/people-cold-chamber-test.webp",
             "alt": "Technician checking a hose in the cold chamber",
             "caption": "Cold-chamber flexibility test."
           },
           {
             "category": "departments",
-            "src": "http://localhost:3000/api/media/file/dept-fatigue-testing-lab.webp",
+            "src": "/api/media/file/dept-fatigue-testing-lab.webp",
             "alt": "Entrance to the fatigue testing lab with the test rig visible inside",
             "caption": "Fatigue testing lab."
           }

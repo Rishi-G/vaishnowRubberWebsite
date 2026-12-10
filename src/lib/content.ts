@@ -33,7 +33,9 @@ function clean(v: any): any {
 function resolveFile(v: any): any {
   if (!v || typeof v !== 'object' || !('file' in v)) return v
   const { file, ...rest } = v
-  const url = file && typeof file === 'object' ? file.url : undefined
+  const raw = file && typeof file === 'object' ? file.url : undefined
+  // same-origin path, even if the CMS handed out an absolute URL for another host or port
+  const url = typeof raw === 'string' && /^https?:\/\//.test(raw) ? new URL(raw).pathname + new URL(raw).search : raw
   if (url) rest['href' in rest ? 'href' : 'src'] = url
   return rest
 }

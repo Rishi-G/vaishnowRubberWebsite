@@ -13,6 +13,8 @@ const step = process.argv[2]
 if (step === 'prepare') {
   fs.copyFileSync('src/lib/cms.static.ts', 'src/lib/cms.ts')
   fs.rmSync('src/app/(payload)', { recursive: true, force: true })
+  // Editor-made pages, the visual builder, blank-canvas pages and the proxy that serves them all need the CMS.
+  for (const p of ['src/app/(builder)', 'src/app/blank-page', 'src/app/(frontend)/[...slug]', 'src/proxy.ts']) fs.rmSync(p, { recursive: true, force: true })
   const layout = 'src/app/(frontend)/layout.tsx'
   fs.writeFileSync(layout, fs.readFileSync(layout, 'utf8').replace(/export const revalidate = \d+/, 'export const revalidate = false'))
   console.log('static-export: prepared')

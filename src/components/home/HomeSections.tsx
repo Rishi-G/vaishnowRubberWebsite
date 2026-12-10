@@ -2,8 +2,7 @@
 
 import React, { useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
-import { CertBadge, certKind } from '@/components/site/CertBadge'
-import { ArrowRight, Download, FileCheck2, Phone } from 'lucide-react'
+import { ArrowRight, Download, Phone } from 'lucide-react'
 import { useSiteData } from '@/lib/site-context'
 import { useReveal } from '@/components/motion/useReveal'
 import { DemoViewer } from '@/components/three/DemoViewer'
@@ -249,58 +248,6 @@ export function Customers({ c }: { c: Home['customers'] }) {
               </ul>
             </div>
           ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-/* ───────────────────────── the works (dark, deliberate) ───────────────────────── */
-export function Works({ c }: { c: Home['works'] }) {
-  const { company } = useSiteData()
-  const ref = useRef<HTMLElement>(null)
-  useReveal(ref)
-  return (
-    <section ref={ref} className="bg-slate-950 py-16 text-white lg:py-24">
-      <div className="container grid grid-cols-1 gap-12 lg:grid-cols-12">
-        <div data-reveal className="lg:col-span-6">
-          <span className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-brand-accent">{c.eyebrow}</span>
-          <h2 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl">{c.heading}</h2>
-          <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-300">{company.profile}</p>
-          <p className="mt-4 font-mono text-xs text-slate-400">{company.location}</p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/company" className="btn btn-primary btn-sm">{c.aboutLabel} <ArrowRight size={14} /></Link>
-            <Link href="/contact" className="btn btn-sm border-slate-600 bg-transparent text-white hover:border-white">{c.contactLabel}</Link>
-          </div>
-        </div>
-        <div className="lg:col-span-6">
-          <h3 data-reveal className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">{c.capabilitiesHeading}</h3>
-          <ul data-reveal className="mt-3 grid gap-x-8 sm:grid-cols-2">
-            {company.capabilities.map((c) => (
-              <li key={c} className="border-t border-slate-800 py-2 text-[13px] leading-snug text-slate-300">{c}</li>
-            ))}
-          </ul>
-          <h3 data-reveal className="mt-8 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">{c.certificationHeading}</h3>
-          <ul data-reveal className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-            {company.certifications.map((c) => {
-              const kind = certKind(c.name)
-              return (
-                <li key={c.name} className="cert-card flex items-center gap-3 rounded-sm border border-slate-800 p-3">
-                  {kind && <CertBadge kind={kind} className="h-16 w-16 shrink-0" />}
-                  <div className="min-w-0">
-                    <p className="text-sm font-bold text-white">{c.name}</p>
-                    <p className="mt-1 flex items-center gap-1 text-[11px] text-slate-400">
-                      <FileCheck2 size={12} className={c.status === 'verified' ? 'text-emerald-400' : 'text-slate-500'} />
-                      {c.status === 'verified' ? 'Certificate on file' : 'Stated by company'}
-                    </p>
-                    {c.documentUrl && (
-                      <a href={c.documentUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-xs font-semibold text-brand-accent hover:underline">View certificate (PDF)</a>
-                    )}
-                  </div>
-                </li>
-              )
-            })}
-          </ul>
         </div>
       </div>
     </section>

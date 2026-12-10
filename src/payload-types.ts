@@ -67,6 +67,7 @@ export interface Config {
   };
   blocks: {};
   collections: {
+    pages: Page;
     products: Product;
     'product-categories': ProductCategory;
     jobs: Job;
@@ -82,6 +83,7 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
+    pages: PagesSelect<false> | PagesSelect<true>;
     products: ProductsSelect<false> | ProductsSelect<true>;
     'product-categories': ProductCategoriesSelect<false> | ProductCategoriesSelect<true>;
     jobs: JobsSelect<false> | JobsSelect<true>;
@@ -152,6 +154,124 @@ export interface UserAuthOperations {
     email: string;
     password: string;
   };
+}
+/**
+ * Pages you create yourself. Each is served at its own address (see "Page URL" in the sidebar) once it is published.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages".
+ */
+export interface Page {
+  id: number;
+  title: string;
+  /**
+   * The page address: lower-case letters, digits and hyphens, e.g. "quality-policy".
+   */
+  slug: string;
+  /**
+   * "Blank canvas" shows only your content, with no header, footer or site styles: paste a complete HTML page (with its own CSS and JavaScript) into a Custom HTML block and it is shown exactly as written. A visual-builder page keeps the site header and footer.
+   */
+  template?: ('default' | 'no-hero' | 'narrow' | 'full-width' | 'blank') | null;
+  /**
+   * A sentence or two under the title in the page header, and the default search description.
+   */
+  excerpt?: string | null;
+  /**
+   * Switching keeps what was written in the other editor; the site shows only the one chosen here.
+   */
+  editorMode?: ('classic' | 'builder') | null;
+  content?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  layout?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  featuredImage?: (number | null) | Media;
+  author?: (number | null) | User;
+  publishedAt?: string | null;
+  seo?: {
+    /**
+     * Shown in the browser tab and search results. Empty: the page title.
+     */
+    title?: string | null;
+    /**
+     * Empty: the excerpt.
+     */
+    description?: string | null;
+    canonicalURL?: string | null;
+    noIndex?: boolean | null;
+    ogImage?: (number | null) | Media;
+  };
+  /**
+   * Nest this page: it is then served at /<parent>/<slug>.
+   */
+  parent?: (number | null) | Page;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: number;
+  alt: string;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "users".
+ */
+export interface User {
+  id: number;
+  updatedAt: string;
+  createdAt: string;
+  email: string;
+  resetPasswordToken?: string | null;
+  resetPasswordExpiration?: string | null;
+  salt?: string | null;
+  hash?: string | null;
+  resetPasswordRequestedAt?: string | null;
+  loginAttempts?: number | null;
+  lockUntil?: string | null;
+  sessions?:
+    | {
+        id: string;
+        createdAt?: string | null;
+        expiresAt: string;
+      }[]
+    | null;
+  password?: string | null;
+  collection: 'users';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -313,25 +433,6 @@ export interface ProductCategory {
   createdAt: string;
 }
 /**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
- */
-export interface Media {
-  id: number;
-  alt: string;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
-}
-/**
  * 3D model files (.zip, .glb, .gltf, .obj) used by product pages.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -442,32 +543,6 @@ export interface Enquiry {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users".
- */
-export interface User {
-  id: number;
-  updatedAt: string;
-  createdAt: string;
-  email: string;
-  resetPasswordToken?: string | null;
-  resetPasswordExpiration?: string | null;
-  salt?: string | null;
-  hash?: string | null;
-  resetPasswordRequestedAt?: string | null;
-  loginAttempts?: number | null;
-  lockUntil?: string | null;
-  sessions?:
-    | {
-        id: string;
-        createdAt?: string | null;
-        expiresAt: string;
-      }[]
-    | null;
-  password?: string | null;
-  collection: 'users';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -490,6 +565,10 @@ export interface PayloadKv {
 export interface PayloadLockedDocument {
   id: number;
   document?:
+    | ({
+        relationTo: 'pages';
+        value: number | Page;
+      } | null)
     | ({
         relationTo: 'products';
         value: number | Product;
@@ -563,6 +642,35 @@ export interface PayloadMigration {
   batch?: number | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages_select".
+ */
+export interface PagesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  template?: T;
+  excerpt?: T;
+  editorMode?: T;
+  content?: T;
+  layout?: T;
+  featuredImage?: T;
+  author?: T;
+  publishedAt?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        canonicalURL?: T;
+        noIndex?: T;
+        ogImage?: T;
+      };
+  parent?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1033,7 +1141,7 @@ export interface Navigation {
     | {
         label: string;
         /**
-         * e.g. /company or /products?category=hydraulic
+         * e.g. /industries, /products?category=hydraulic or /#company (a section of Home)
          */
         href: string;
         id?: string | null;
@@ -1075,7 +1183,7 @@ export interface Navigation {
     | {
         label: string;
         /**
-         * e.g. /company or /products?category=hydraulic
+         * e.g. /industries, /products?category=hydraulic or /#company (a section of Home)
          */
         href: string;
         id?: string | null;
@@ -1085,7 +1193,7 @@ export interface Navigation {
     | {
         label: string;
         /**
-         * e.g. /company or /products?category=hydraulic
+         * e.g. /industries, /products?category=hydraulic or /#company (a section of Home)
          */
         href: string;
         id?: string | null;
@@ -1263,6 +1371,54 @@ export interface PageProduct {
     eyebrow?: string | null;
     title?: string | null;
     lede?: string | null;
+    /**
+     * Choose what sits behind the page heading. The matching photo fields appear below.
+     */
+    mode?: ('default' | 'image' | 'collage' | 'slider') | null;
+    /**
+     * A wide photo with an empty dark area on the left for the heading.
+     */
+    image?: {
+      file?: (number | null) | Media;
+      /**
+       * e.g. /assets/photos/vestibule.jpg
+       */
+      src?: string | null;
+      alt?: string | null;
+      caption?: string | null;
+    };
+    /**
+     * Up to 6 photos, blended side by side behind the heading.
+     */
+    collage?:
+      | {
+          file?: (number | null) | Media;
+          /**
+           * e.g. /assets/company/hose-detail.jpg
+           */
+          src?: string | null;
+          alt?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Photos shown one after another behind the heading (drag to reorder). Use wide photos with a darker area on the left for the heading.
+     */
+    slides?:
+      | {
+          file?: (number | null) | Media;
+          /**
+           * e.g. /assets/industries/hero-banner.webp
+           */
+          src?: string | null;
+          alt?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * How long each photo stays before the next one fades in (default 6).
+     */
+    slideSeconds?: number | null;
   };
   allLabel?: string | null;
   searchPlaceholder?: string | null;
@@ -1281,6 +1437,54 @@ export interface PageContact {
   hero?: {
     title?: string | null;
     lede?: string | null;
+    /**
+     * Choose what sits behind the page heading. The matching photo fields appear below.
+     */
+    mode?: ('default' | 'image' | 'collage' | 'slider') | null;
+    /**
+     * A wide photo with an empty dark area on the left for the heading.
+     */
+    image?: {
+      file?: (number | null) | Media;
+      /**
+       * e.g. /assets/photos/vestibule.jpg
+       */
+      src?: string | null;
+      alt?: string | null;
+      caption?: string | null;
+    };
+    /**
+     * Up to 6 photos, blended side by side behind the heading.
+     */
+    collage?:
+      | {
+          file?: (number | null) | Media;
+          /**
+           * e.g. /assets/company/hose-detail.jpg
+           */
+          src?: string | null;
+          alt?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Photos shown one after another behind the heading (drag to reorder). Use wide photos with a darker area on the left for the heading.
+     */
+    slides?:
+      | {
+          file?: (number | null) | Media;
+          /**
+           * e.g. /assets/industries/hero-banner.webp
+           */
+          src?: string | null;
+          alt?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * How long each photo stays before the next one fades in (default 6).
+     */
+    slideSeconds?: number | null;
   };
   infoBox?: {
     title?: string | null;
@@ -1429,6 +1633,10 @@ export interface PageIndustry {
     title?: string | null;
     lede?: string | null;
     /**
+     * Choose what sits behind the page heading. The matching photo fields appear below.
+     */
+    mode?: ('image' | 'collage' | 'slider') | null;
+    /**
      * A wide photo with an empty dark area on the left for the heading.
      */
     image?: {
@@ -1440,6 +1648,38 @@ export interface PageIndustry {
       alt?: string | null;
       caption?: string | null;
     };
+    /**
+     * Up to 6 photos, blended side by side behind the heading.
+     */
+    collage?:
+      | {
+          file?: (number | null) | Media;
+          /**
+           * e.g. /assets/company/hose-detail.jpg
+           */
+          src?: string | null;
+          alt?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Photos shown one after another behind the heading (drag to reorder). Use wide photos with a darker area on the left for the heading.
+     */
+    slides?:
+      | {
+          file?: (number | null) | Media;
+          /**
+           * e.g. /assets/industries/hero-banner.webp
+           */
+          src?: string | null;
+          alt?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * How long each photo stays before the next one fades in (default 6).
+     */
+    slideSeconds?: number | null;
   };
   /**
    * Each sector lists up to 8 products of its category. Add a photo for each sector.
@@ -1484,6 +1724,54 @@ export interface PageResource {
   hero?: {
     title?: string | null;
     lede?: string | null;
+    /**
+     * Choose what sits behind the page heading. The matching photo fields appear below.
+     */
+    mode?: ('default' | 'image' | 'collage' | 'slider') | null;
+    /**
+     * A wide photo with an empty dark area on the left for the heading.
+     */
+    image?: {
+      file?: (number | null) | Media;
+      /**
+       * e.g. /assets/photos/vestibule.jpg
+       */
+      src?: string | null;
+      alt?: string | null;
+      caption?: string | null;
+    };
+    /**
+     * Up to 6 photos, blended side by side behind the heading.
+     */
+    collage?:
+      | {
+          file?: (number | null) | Media;
+          /**
+           * e.g. /assets/company/hose-detail.jpg
+           */
+          src?: string | null;
+          alt?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Photos shown one after another behind the heading (drag to reorder). Use wide photos with a darker area on the left for the heading.
+     */
+    slides?:
+      | {
+          file?: (number | null) | Media;
+          /**
+           * e.g. /assets/industries/hero-banner.webp
+           */
+          src?: string | null;
+          alt?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * How long each photo stays before the next one fades in (default 6).
+     */
+    slideSeconds?: number | null;
   };
   downloads?: {
     heading?: string | null;
@@ -1532,6 +1820,54 @@ export interface PageCareer {
   hero?: {
     title?: string | null;
     lede?: string | null;
+    /**
+     * Choose what sits behind the page heading. The matching photo fields appear below.
+     */
+    mode?: ('default' | 'image' | 'collage' | 'slider') | null;
+    /**
+     * A wide photo with an empty dark area on the left for the heading.
+     */
+    image?: {
+      file?: (number | null) | Media;
+      /**
+       * e.g. /assets/photos/vestibule.jpg
+       */
+      src?: string | null;
+      alt?: string | null;
+      caption?: string | null;
+    };
+    /**
+     * Up to 6 photos, blended side by side behind the heading.
+     */
+    collage?:
+      | {
+          file?: (number | null) | Media;
+          /**
+           * e.g. /assets/company/hose-detail.jpg
+           */
+          src?: string | null;
+          alt?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Photos shown one after another behind the heading (drag to reorder). Use wide photos with a darker area on the left for the heading.
+     */
+    slides?:
+      | {
+          file?: (number | null) | Media;
+          /**
+           * e.g. /assets/industries/hero-banner.webp
+           */
+          src?: string | null;
+          alt?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * How long each photo stays before the next one fades in (default 6).
+     */
+    slideSeconds?: number | null;
   };
   /**
    * {landArea} in a value is replaced by the works area from Company Info.
@@ -1935,6 +2271,32 @@ export interface PageProductsSelect<T extends boolean = true> {
         eyebrow?: T;
         title?: T;
         lede?: T;
+        mode?: T;
+        image?:
+          | T
+          | {
+              file?: T;
+              src?: T;
+              alt?: T;
+              caption?: T;
+            };
+        collage?:
+          | T
+          | {
+              file?: T;
+              src?: T;
+              alt?: T;
+              id?: T;
+            };
+        slides?:
+          | T
+          | {
+              file?: T;
+              src?: T;
+              alt?: T;
+              id?: T;
+            };
+        slideSeconds?: T;
       };
   allLabel?: T;
   searchPlaceholder?: T;
@@ -1953,6 +2315,32 @@ export interface PageContactSelect<T extends boolean = true> {
     | {
         title?: T;
         lede?: T;
+        mode?: T;
+        image?:
+          | T
+          | {
+              file?: T;
+              src?: T;
+              alt?: T;
+              caption?: T;
+            };
+        collage?:
+          | T
+          | {
+              file?: T;
+              src?: T;
+              alt?: T;
+              id?: T;
+            };
+        slides?:
+          | T
+          | {
+              file?: T;
+              src?: T;
+              alt?: T;
+              id?: T;
+            };
+        slideSeconds?: T;
       };
   infoBox?:
     | T
@@ -2084,6 +2472,7 @@ export interface PageIndustriesSelect<T extends boolean = true> {
     | {
         title?: T;
         lede?: T;
+        mode?: T;
         image?:
           | T
           | {
@@ -2092,6 +2481,23 @@ export interface PageIndustriesSelect<T extends boolean = true> {
               alt?: T;
               caption?: T;
             };
+        collage?:
+          | T
+          | {
+              file?: T;
+              src?: T;
+              alt?: T;
+              id?: T;
+            };
+        slides?:
+          | T
+          | {
+              file?: T;
+              src?: T;
+              alt?: T;
+              id?: T;
+            };
+        slideSeconds?: T;
       };
   sectors?:
     | T
@@ -2131,6 +2537,32 @@ export interface PageResourcesSelect<T extends boolean = true> {
     | {
         title?: T;
         lede?: T;
+        mode?: T;
+        image?:
+          | T
+          | {
+              file?: T;
+              src?: T;
+              alt?: T;
+              caption?: T;
+            };
+        collage?:
+          | T
+          | {
+              file?: T;
+              src?: T;
+              alt?: T;
+              id?: T;
+            };
+        slides?:
+          | T
+          | {
+              file?: T;
+              src?: T;
+              alt?: T;
+              id?: T;
+            };
+        slideSeconds?: T;
       };
   downloads?:
     | T
@@ -2182,6 +2614,32 @@ export interface PageCareerSelect<T extends boolean = true> {
     | {
         title?: T;
         lede?: T;
+        mode?: T;
+        image?:
+          | T
+          | {
+              file?: T;
+              src?: T;
+              alt?: T;
+              caption?: T;
+            };
+        collage?:
+          | T
+          | {
+              file?: T;
+              src?: T;
+              alt?: T;
+              id?: T;
+            };
+        slides?:
+          | T
+          | {
+              file?: T;
+              src?: T;
+              alt?: T;
+              id?: T;
+            };
+        slideSeconds?: T;
       };
   stats?:
     | T
