@@ -2,7 +2,7 @@
   // GitHub Codespaces / Dev Containers: the site and the CMS running in the cloud, for showcasing.
   // Create one from the repo page: Code → Codespaces → Create codespace on main. See README, "Hosting the CMS".
   "name": "VEXTRA website + CMS",
-  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-24-bookworm",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24-bookworm",
   "features": {
     "ghcr.io/devcontainers/features/github-cli:1": {}
   },
