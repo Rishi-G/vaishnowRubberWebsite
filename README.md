@@ -31,7 +31,8 @@ Everything on the site is editable in the admin. Empty fields keep today's text,
 | Catalogue → Product categories | The product families: names, tab labels, URL key and quote-form label. Keep the `railway` key. |
 | Careers → Applications | Applications from the Career page (name, email, phone, cover note, resume). Admin-only; resumes are stored in `/applications` (git-ignored). |
 | Leads → Enquiries | Quote requests and contact messages (public can create, only admins can read). |
-| Media / Users | Uploads and admin accounts. |
+| Content → Pages | Pages editors create themselves, served at `/<slug>` or `/<parent>/<slug>`: template (Default, without page header, narrow, full width, Blank canvas), classic editor with Visual / Code (HTML) tabs or the drag-and-drop visual builder, SEO, drafts. Live server only (not on GitHub Pages). |
+| Media / Users | Uploads (every image the site uses is also in Media) and admin accounts. |
 
 ## Two ways the site is published
 
@@ -43,11 +44,35 @@ npm run snapshot            # writes src/seed/snapshot.json from the local datab
 git add -A && git commit -m "Update site content" && git push
 ```
 
-On the static site the forms open the visitor's mail app (no server to save them), and files uploaded through the admin are not available — use files from `public/` (paths like `/documents/…`) for anything that must appear on Pages.
+`npm run snapshot` also copies every uploaded file the snapshot uses (header sliders, collages, photos) into `public/assets/uploads/`, so admin uploads appear on Pages too; commit that folder with the snapshot. On the static site the forms open the visitor's mail app (no server to save them), and the admin, editor-made pages and the visual builder are not available.
 
 `npm run seed` resets every page, the navigation, settings and theme to the built-in defaults (`src/seed/data.ts`, `src/seed/pages.ts`). Do not run it on a database whose admin edits you want to keep.
 
 A hose's `Construction → Reinforcement` text **drives its 3D model** (e.g. "Two braid…" → two braids and a friction layer; "One yarn braided" → one textile braid; LPG IS 9573 Type-II has an orange cover).
+
+## Hosting the CMS (demo or production)
+
+GitHub Pages cannot run the CMS: `/admin`, logins, saving and uploads need a Node.js server plus the database (`vaishno.db`) and the upload folder (`media/`). Use one of these, and keep the code on GitHub either way.
+
+**To showcase the CMS (free):**
+
+| Option | What you get | Trade-offs |
+|---|---|---|
+| Cloudflare quick tunnel | A public HTTPS link to the dev server on your own Mac, no account: `brew install cloudflared`, then `cloudflared tunnel --url http://localhost:3100` → `https://<random>.trycloudflare.com/admin` | Works only while the Mac and `npm run dev` are running. Best for a live call. |
+| Render (free web service) | A permanent link (`https://<name>.onrender.com/admin`), redeployed on every push to GitHub | Sleeps after 15 min idle (~1 min to wake: open it before the meeting). Edits and uploads are lost on restart or redeploy; it comes back to the committed `vaishno.db`, which suits a demo. Commit the `media/` uploads (git-ignored today) so the demo has its images. |
+| GitHub Codespaces | The project running in the cloud from the repo, port made public to share | Limited free hours per month, the link changes, it stops when idle. |
+
+**For production (files must persist, always on):**
+
+| Option | Cost | Notes |
+|---|---|---|
+| Railway, Render Starter, or similar with a volume/disk | about $5–7 / month | `vaishno.db` and `media/` live on the disk unchanged; auto-deploy from GitHub. Simplest for a client site. |
+| Oracle Cloud "Always Free" VM | $0 | A permanent disk and always on, but you run the server yourself (updates, process manager, HTTPS). Sign-up needs a card for verification; free capacity is not always available. |
+| Vercel | Pro about $20 / user / month | The free Hobby plan is for non-commercial use only. Needs the database moved to Turso and uploads to Vercel Blob (serverless hosts keep no files). |
+
+Avoid free tiers that sleep and wipe the disk for a live client site. Check providers' current pricing pages before committing; these figures are from December 2026. In production also set a fresh `PAYLOAD_SECRET` on the host (never commit it) and use Payload migrations (`npx payload migrate:create`) instead of dev-mode schema push.
+
+The GitHub Pages address cannot host `/admin` itself. Once the CMS is hosted elsewhere, a small redirect page at `/admin` on Pages can forward visitors to it, or point a custom domain at the hosted app and retire Pages.
 
 ## How the 3D and animation work
 
