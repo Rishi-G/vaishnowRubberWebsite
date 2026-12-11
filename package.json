@@ -15,7 +15,8 @@
     "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
     "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
     "seed": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/index.ts",
-    "snapshot": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/export-snapshot.ts"
+    "snapshot": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/export-snapshot.ts",
+    "db:backup": "node --env-file-if-exists=.env scripts/backup-db.mjs"
   },
   "dependencies": {
     "@libsql/client": "0.14.0",

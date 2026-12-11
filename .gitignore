@@ -57,3 +57,6 @@ node_modules/
 /vaishno.db*
 /_legacy/node_modules
 /Segregated picture
+
+# Local database backups (npm run db:backup): kept on this machine only, they hold admin password hashes
+/db-backup/

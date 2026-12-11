@@ -46,6 +46,8 @@ git add -A && git commit -m "Update site content" && git push
 
 `npm run snapshot` also copies every uploaded file the snapshot uses (header sliders, collages, photos) into `public/assets/uploads/`, so admin uploads appear on Pages too; commit that folder with the snapshot. On the static site the forms open the visitor's mail app (no server to save them), and the admin, editor-made pages and the visual builder are not available.
 
+**Database backups:** `npm run db:backup` saves a copy of `vaishno.db` to `db-backup/vaishno-<date>_<time>.db` (add a label: `npm run db:backup -- before-seed`). It is safe while the dev server runs. Take one before seeding, pulling a different `vaishno.db`, or large edits. To restore, stop the server and copy a backup over `vaishno.db`. `db-backup/` is git-ignored: backups stay on your machine, since they contain admin password hashes and the repo is public.
+
 `npm run seed` resets every page, the navigation, settings and theme to the built-in defaults (`src/seed/data.ts`, `src/seed/pages.ts`). Do not run it on a database whose admin edits you want to keep.
 
 A hose's `Construction → Reinforcement` text **drives its 3D model** (e.g. "Two braid…" → two braids and a friction layer; "One yarn braided" → one textile braid; LPG IS 9573 Type-II has an orange cover).
